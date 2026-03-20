@@ -1,0 +1,366 @@
+{
+  "domain": 5,
+  "name": "Identity and Access Management",
+  "questions": [
+    {
+      "id": "d5_001",
+      "question": "A user swipes a badge to enter a building, types a PIN on a keypad, and scans their fingerprint. How many authentication factors are being used?",
+      "choices": {
+        "A": "One factor",
+        "B": "Two factors",
+        "C": "Three factors",
+        "D": "Four factors"
+      },
+      "answer": "C",
+      "explanation": "Three different factor TYPES are used: (1) Something you have — the badge, (2) Something you know — the PIN, (3) Something you are — fingerprint (biometric). All three are different factor types, making this true three-factor authentication. Using the same factor type multiple times (e.g., two passwords) is NOT MFA."
+    },
+    {
+      "id": "d5_002",
+      "question": "In biometric systems, which error type is MORE dangerous from a security perspective?",
+      "choices": {
+        "A": "False Rejection Rate (FRR) — Type I error",
+        "B": "False Acceptance Rate (FAR) — Type II error",
+        "C": "Crossover Error Rate (CER)",
+        "D": "Both are equally dangerous"
+      },
+      "answer": "B",
+      "explanation": "FAR (False Acceptance Rate) is more dangerous — it means the system accepted an unauthorized person, creating a security breach. FRR (False Rejection Rate) is a usability issue — it means an authorized person was denied (inconvenient but not a security compromise). Security systems prioritize minimizing FAR."
+    },
+    {
+      "id": "d5_003",
+      "question": "Which access control model is MOST appropriate for a government agency handling classified information where the system, not the data owner, enforces access decisions?",
+      "choices": {
+        "A": "Discretionary Access Control (DAC)",
+        "B": "Mandatory Access Control (MAC)",
+        "C": "Role-Based Access Control (RBAC)",
+        "D": "Attribute-Based Access Control (ABAC)"
+      },
+      "answer": "B",
+      "explanation": "MAC is used in classified government environments. The SYSTEM enforces access based on security labels and clearance levels — the data owner has no discretion to grant access above the subject's clearance. This provides the strongest protection against intentional or accidental over-sharing of classified data."
+    },
+    {
+      "id": "d5_004",
+      "question": "What is the MAIN difference between OAuth 2.0 and OpenID Connect?",
+      "choices": {
+        "A": "OAuth 2.0 is for mobile apps; OpenID Connect is for web apps",
+        "B": "OAuth 2.0 provides authorization (delegation); OpenID Connect adds authentication on top of OAuth 2.0",
+        "C": "OAuth 2.0 uses XML tokens; OpenID Connect uses JSON tokens",
+        "D": "They are identical — OpenID Connect is simply the newer version of OAuth"
+      },
+      "answer": "B",
+      "explanation": "OAuth 2.0 is an AUTHORIZATION framework — it allows an app to act on behalf of a user (e.g., 'allow this app to read my Google Calendar') but does NOT authenticate the user's identity. OpenID Connect adds an identity layer on top of OAuth 2.0, providing authentication tokens that confirm who the user is."
+    },
+    {
+      "id": "d5_005",
+      "question": "Kerberos authentication uses which mechanism to grant access to multiple services after a single login?",
+      "choices": {
+        "A": "SAML assertions stored in a cookie",
+        "B": "A Ticket Granting Ticket (TGT) issued by the KDC's Authentication Service",
+        "C": "A shared password stored in the Active Directory LDAP database",
+        "D": "A digital certificate issued by a Certificate Authority"
+      },
+      "answer": "B",
+      "explanation": "In Kerberos: (1) Client authenticates to the Authentication Service (AS) and receives a TGT. (2) Client presents TGT to the Ticket Granting Service (TGS) to request service tickets. (3) Service tickets allow access to specific services without re-entering credentials. Kerberos requires time synchronization (5-minute window)."
+    },
+    {
+      "id": "d5_006",
+      "question": "An employee transfers from the finance department to the marketing department. Which access management principle requires removing the employee's finance access even though it might be convenient to retain it?",
+      "choices": {
+        "A": "Need to know",
+        "B": "Separation of duties",
+        "C": "Least privilege",
+        "D": "Job rotation"
+      },
+      "answer": "C",
+      "explanation": "Least privilege requires that access rights be limited to what is currently needed for the user's job function. When a user changes roles, previous access should be revoked. Accumulation of access over time is called 'privilege creep' and violates least privilege. Regular access reviews (recertification) catch this."
+    },
+    {
+      "id": "d5_007",
+      "question": "What is a Crossover Error Rate (CER) in biometric systems?",
+      "choices": {
+        "A": "The rate at which the system crosses over from one authentication factor to another",
+        "B": "The point where the False Acceptance Rate equals the False Rejection Rate — lower CER indicates a better system",
+        "C": "The maximum acceptable error rate defined by the security policy",
+        "D": "The rate of errors caused by sensor cross-contamination"
+      },
+      "answer": "B",
+      "explanation": "The CER (also called Crossover Error Rate or Equal Error Rate) is the sensitivity setting where FAR = FRR. It is used to compare biometric systems — a lower CER means the system has fewer errors overall and is more accurate. When evaluating biometric systems for security, compare CER values."
+    },
+    {
+      "id": "d5_008",
+      "question": "SAML (Security Assertion Markup Language) is MOST commonly used to enable which capability?",
+      "choices": {
+        "A": "Encrypting email using X.509 certificates",
+        "B": "Federated single sign-on for web browser-based applications across organizations",
+        "C": "Storing and synchronizing user identity attributes across LDAP directories",
+        "D": "Multifactor authentication for mobile applications"
+      },
+      "answer": "B",
+      "explanation": "SAML is an XML-based standard for federated identity and SSO. An Identity Provider (IdP) authenticates the user and issues XML assertions. Service Providers (SPs) trust the IdP and grant access based on assertions. It is widely used for enterprise SSO between cloud SaaS applications and corporate identity providers."
+    },
+    {
+      "id": "d5_009",
+      "question": "Which access control model allows data OWNERS to control access to their own resources and grant access to other users at their discretion?",
+      "choices": {
+        "A": "MAC — Mandatory Access Control",
+        "B": "DAC — Discretionary Access Control",
+        "C": "RBAC — Role-Based Access Control",
+        "D": "ABAC — Attribute-Based Access Control"
+      },
+      "answer": "B",
+      "explanation": "DAC (Discretionary Access Control) gives resource owners discretion to grant and revoke access to their resources. Traditional Unix file permissions (chmod) and Windows ACLs are examples. Weakness: relies on user judgment; users can inadvertently grant excessive access. MAC does not allow owners to override system access decisions."
+    },
+    {
+      "id": "d5_010",
+      "question": "What is 'privilege creep' and what control BEST addresses it?",
+      "choices": {
+        "A": "Unauthorized privilege escalation attacks; addressed by intrusion detection systems",
+        "B": "Gradual accumulation of access rights as users change roles; addressed by periodic access recertification reviews",
+        "C": "Excessive administrator rights assigned at initial provisioning; addressed by least privilege policy",
+        "D": "Hackers using stolen credentials to gain privileges; addressed by MFA"
+      },
+      "answer": "B",
+      "explanation": "Privilege creep occurs when users accumulate access rights over time (changing jobs, cross-training) without old access being removed. Regular access recertification (periodic reviews where managers confirm their employees' access is appropriate) is the primary control. Least privilege prevents it at provisioning; recertification catches it over time."
+    },
+    {
+      "id": "d5_011",
+      "question": "When an employee is terminated, which action regarding their account should be taken FIRST?",
+      "choices": {
+        "A": "Delete the account to prevent any access",
+        "B": "Archive the account to preserve the audit trail",
+        "C": "Disable the account immediately to prevent access while preserving the audit trail",
+        "D": "Change the password and monitor the account for suspicious activity"
+      },
+      "answer": "C",
+      "explanation": "Disable (not delete) the account immediately. Disabling prevents access while preserving the account, audit logs, email history, and file ownership for potential investigations. Deleting immediately destroys evidence and can cause file ownership problems. The account can be deleted after the standard retention period."
+    },
+    {
+      "id": "d5_012",
+      "question": "Which protocol stores and provides access to distributed directory information and is the foundation of Microsoft Active Directory?",
+      "choices": {
+        "A": "RADIUS",
+        "B": "Kerberos",
+        "C": "LDAP",
+        "D": "SAML"
+      },
+      "answer": "C",
+      "explanation": "LDAP (Lightweight Directory Access Protocol, port 389; LDAPS port 636) is the protocol for querying and modifying directory services. Active Directory uses LDAP for directory access and Kerberos for authentication. LDAP organizes entries in a tree structure (DIT) using Distinguished Names (DNs)."
+    },
+    {
+      "id": "d5_013",
+      "question": "An organization implements a policy requiring two different employees to jointly approve all wire transfers over $50,000. This is an example of:",
+      "choices": {
+        "A": "Least privilege",
+        "B": "Separation of duties",
+        "C": "Dual control",
+        "D": "Need to know"
+      },
+      "answer": "C",
+      "explanation": "Dual control requires two people to SIMULTANEOUSLY act together to complete a sensitive task — neither can act alone. Separation of duties divides a multi-step process among multiple people but they don't have to act simultaneously. For wire transfers, both approval signatures together provide dual control."
+    },
+    {
+      "id": "d5_014",
+      "question": "What is Zero Trust's CORE principle?",
+      "choices": {
+        "A": "Trust all internal network traffic; verify external traffic",
+        "B": "Never trust any user or device regardless of network location; always verify explicitly",
+        "C": "Grant trust based on job role, then verify actions against policy",
+        "D": "Zero trust means denying all access until a formal request is approved"
+      },
+      "answer": "B",
+      "explanation": "Zero Trust architecture operates on 'never trust, always verify' — no implicit trust is granted based on network location (internal vs. external). Every access request must be authenticated, authorized, and continuously validated regardless of where the request originates. Micro-segmentation and just-in-time access support Zero Trust."
+    },
+    {
+      "id": "d5_015",
+      "question": "Which biometric identifier is generally considered the MOST accurate?",
+      "choices": {
+        "A": "Voice recognition",
+        "B": "Fingerprint",
+        "C": "Retina scan",
+        "D": "Iris scan"
+      },
+      "answer": "C",
+      "explanation": "Retina scans (mapping blood vessel patterns at the back of the eye) provide the highest biometric accuracy due to the extreme complexity and uniqueness of retinal patterns. Iris scans are second. Fingerprints are most widely deployed. Voice recognition is the least accurate and most easily spoofed."
+    },
+    {
+      "id": "d5_016",
+      "question": "In RBAC (Role-Based Access Control), access permissions are assigned to:",
+      "choices": {
+        "A": "Individual users directly",
+        "B": "Roles, which are then assigned to users",
+        "C": "Objects based on their sensitivity classification",
+        "D": "Users based on their security clearance level"
+      },
+      "answer": "B",
+      "explanation": "In RBAC, permissions are assigned to roles (e.g., 'Finance Analyst', 'HR Manager'), and roles are assigned to users. When a user changes jobs, you change their role assignment — all associated permissions automatically update. This simplifies administration and enforces least privilege through role definition."
+    },
+    {
+      "id": "d5_017",
+      "question": "A user has completed the login challenge (entered correct password + OTP), and the system is now determining what resources the user can access. Which IAAA component is occurring?",
+      "choices": {
+        "A": "Identification",
+        "B": "Authentication",
+        "C": "Authorization",
+        "D": "Accountability"
+      },
+      "answer": "C",
+      "explanation": "Authorization occurs AFTER authentication — it determines what an authenticated identity is permitted to do. Identification = claiming identity (username). Authentication = proving identity (password + OTP already completed). Authorization = determining access rights. Accountability = logging and audit trails."
+    },
+    {
+      "id": "d5_018",
+      "question": "What is the purpose of identity federation between two organizations?",
+      "choices": {
+        "A": "To synchronize user password hashes between the organizations' directories",
+        "B": "To allow users authenticated by one organization's IdP to access another organization's resources without a separate account",
+        "C": "To merge the identity databases of two organizations into a single directory",
+        "D": "To enable end-to-end encryption between the organizations' networks"
+      },
+      "answer": "B",
+      "explanation": "Identity federation establishes a trust relationship between organizations' identity systems so users of Organization A can access Organization B's resources using their Organization A credentials. The SP trusts the IdP's authentication assertions. This eliminates the need for users to maintain separate accounts at each organization."
+    },
+    {
+      "id": "d5_019",
+      "question": "An attacker captures a Kerberos service ticket and presents it to gain access after the original user has logged out. What type of attack is this?",
+      "choices": {
+        "A": "Golden ticket attack",
+        "B": "Pass-the-ticket attack",
+        "C": "Silver ticket attack",
+        "D": "Kerberoasting"
+      },
+      "answer": "B",
+      "explanation": "A pass-the-ticket attack captures a valid Kerberos ticket and replays it to authenticate without knowing the password. A golden ticket uses a forged TGT (requires KRBTGT hash). A silver ticket forges a service ticket. Kerberoasting extracts and cracks service account password hashes. Pass-the-ticket is the direct replay of stolen tickets."
+    },
+    {
+      "id": "d5_020",
+      "question": "Which control prevents a single compromise of a password from being sufficient to authenticate to a system?",
+      "choices": {
+        "A": "Password complexity requirements",
+        "B": "Account lockout policies",
+        "C": "Multifactor authentication (MFA)",
+        "D": "Password history enforcement"
+      },
+      "answer": "C",
+      "explanation": "MFA requires a second factor (something you have or something you are) in addition to the password. If a password is compromised, the attacker still cannot authenticate without the second factor. Password complexity, lockout, and history are password-specific controls but a single-factor password remains single-factor."
+    },
+    {
+      "id": "d5_021",
+      "question": "What is a mantrap and what attack does it prevent?",
+      "choices": {
+        "A": "A honey pot used to detect network intruders",
+        "B": "A double-door airlock entry system that prevents tailgating by ensuring only one authorized person enters at a time",
+        "C": "A device that locks server racks when unauthorized access is detected",
+        "D": "A physical barrier surrounding a server room to prevent vehicles from crashing through"
+      },
+      "answer": "B",
+      "explanation": "A mantrap (vestibule) consists of two interlocked doors — the second cannot open until the first is closed and the person has been authenticated. This prevents tailgating (piggybacking), where an unauthorized person follows an authorized person through a secured door without authenticating themselves."
+    },
+    {
+      "id": "d5_022",
+      "question": "Which of the following BEST describes 'just-in-time' (JIT) access provisioning?",
+      "choices": {
+        "A": "Automatically provisioning new user accounts within 24 hours of hire",
+        "B": "Granting elevated or privileged access only when needed and revoking it immediately after",
+        "C": "Using continuous authentication to verify identity throughout a session",
+        "D": "Pre-provisioning accounts for contractors before their start date"
+      },
+      "answer": "B",
+      "explanation": "Just-in-time access grants elevated/privileged access only for the duration it is needed, then automatically revokes it. This limits the exposure window for privileged accounts — a key principle of Zero Trust and Privileged Access Management (PAM). Standing privileged accounts are a primary target for attackers."
+    },
+    {
+      "id": "d5_023",
+      "question": "An organization discovers accounts that belong to employees who left 18 months ago are still active. These are called:",
+      "choices": {
+        "A": "Shadow accounts",
+        "B": "Service accounts",
+        "C": "Orphaned accounts",
+        "D": "Privileged accounts"
+      },
+      "answer": "C",
+      "explanation": "Orphaned accounts are accounts that remain active after the associated user has left the organization. They represent a significant security risk as they may be used by former employees or attackers. Regular access reviews and automated deprovisioning processes tied to HR offboarding prevent orphaned accounts."
+    },
+    {
+      "id": "d5_024",
+      "question": "What does 'need to know' mean in the context of access control?",
+      "choices": {
+        "A": "Users must be informed of all security policies relevant to their job",
+        "B": "Users may only access information required for their specific current task, even if their clearance level would otherwise permit broader access",
+        "C": "Security staff need to know about all incidents that occur within the organization",
+        "D": "Users are notified whenever their data is accessed by another user"
+      },
+      "answer": "B",
+      "explanation": "Need to know applies WITHIN a clearance level — just because you have a Top Secret clearance doesn't mean you can access all Top Secret data. You can only access the specific information required for your current job assignment. It is used in combination with least privilege to further restrict access."
+    },
+    {
+      "id": "d5_025",
+      "question": "Which authentication protocol uses a three-way handshake and periodic re-authentication during a session to prevent replay attacks?",
+      "choices": {
+        "A": "PAP (Password Authentication Protocol)",
+        "B": "CHAP (Challenge-Handshake Authentication Protocol)",
+        "C": "EAP-TLS",
+        "D": "LDAP"
+      },
+      "answer": "B",
+      "explanation": "CHAP uses a challenge-response mechanism (never sends the actual password) and periodically re-authenticates throughout the session to prevent replay attacks. PAP sends credentials in cleartext. EAP-TLS provides certificate-based mutual authentication. LDAP is a directory protocol, not an authentication protocol."
+    },
+    {
+      "id": "d5_026",
+      "question": "In ABAC (Attribute-Based Access Control), access decisions are based on:",
+      "choices": {
+        "A": "The user's assigned role within the organization",
+        "B": "Security labels assigned by the system administrator",
+        "C": "Multiple attributes of the user, the resource, and the environment combined in a policy",
+        "D": "The data owner's explicit approval for each access request"
+      },
+      "answer": "C",
+      "explanation": "ABAC evaluates access requests based on multiple attributes: user attributes (department, clearance), resource attributes (classification, owner), environmental attributes (time, location, device), and action attributes (read, write). Example: 'Allow read access to salary records if user.department=HR AND device.managed=true AND time.hour between 8 and 17.'"
+    },
+    {
+      "id": "d5_027",
+      "question": "A company wants to allow employees to use their corporate credentials to log in to a third-party SaaS HR system without creating separate accounts. Which technology MOST directly enables this?",
+      "choices": {
+        "A": "VPN tunnel to the SaaS provider",
+        "B": "LDAP synchronization of user accounts to the SaaS system",
+        "C": "Federated identity using SAML or OpenID Connect",
+        "D": "Shared administrative account for all users"
+      },
+      "answer": "C",
+      "explanation": "Federated identity (SAML or OIDC) allows the SaaS provider (Service Provider) to trust the company's identity provider (IdP) and grant access based on assertions without creating separate accounts. LDAP sync creates separate accounts. VPN provides network access, not identity federation. Shared accounts violate accountability."
+    },
+    {
+      "id": "d5_028",
+      "question": "A user is required to change their password every 90 days. After changing it, they immediately change it back to the original password. Which control prevents this?",
+      "choices": {
+        "A": "Password complexity requirements",
+        "B": "Minimum password age combined with password history",
+        "C": "Account lockout after failed attempts",
+        "D": "Biometric authentication requirement"
+      },
+      "answer": "B",
+      "explanation": "Password history prevents reusing recent passwords (e.g., 'remember last 10 passwords'). Minimum password age (e.g., 1 day) prevents immediately cycling through passwords to get back to the original. Both controls together prevent this workaround."
+    },
+    {
+      "id": "d5_029",
+      "question": "What type of access control conflict would arise if a user assigned to the 'Finance' role is also assigned to the 'Audit' role, allowing them to both execute and audit their own transactions?",
+      "choices": {
+        "A": "Least privilege violation",
+        "B": "Separation of duties violation",
+        "C": "Mandatory access control violation",
+        "D": "Need to know violation"
+      },
+      "answer": "B",
+      "explanation": "Separation of duties requires that incompatible functions be divided among different people. Allowing one person to both execute transactions AND audit those transactions creates a conflict of interest and enables fraud — they can execute fraudulent transactions and then cover them up in the audit. This is a classic SoD violation."
+    },
+    {
+      "id": "d5_030",
+      "question": "Which of the following MOST accurately describes identification in the IAAA framework?",
+      "choices": {
+        "A": "The process of verifying that a claimed identity is authentic",
+        "B": "The process of claiming an identity without providing proof",
+        "C": "The process of granting permissions based on a verified identity",
+        "D": "The process of logging all actions performed by an authenticated user"
+      },
+      "answer": "B",
+      "explanation": "Identification is the act of CLAIMING an identity — presenting a username, employee ID, or email address. No proof is provided at this stage. Authentication is what follows — proving the claimed identity. Without authentication, identification alone has no security value."
+    }
+  ]
+}

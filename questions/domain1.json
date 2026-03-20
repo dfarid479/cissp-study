@@ -1,0 +1,366 @@
+{
+  "domain": 1,
+  "name": "Security and Risk Management",
+  "questions": [
+    {
+      "id": "d1_001",
+      "question": "A security manager is asked to justify the cost of a new intrusion prevention system. Which approach BEST quantifies the financial benefit of the control?",
+      "choices": {
+        "A": "Calculate the system's MTBF to show reliability",
+        "B": "Compare ALE before and after implementation minus the annual cost of the control",
+        "C": "Perform a qualitative risk assessment and assign a high/medium/low rating",
+        "D": "Survey department heads on their perceived risk reduction"
+      },
+      "answer": "B",
+      "explanation": "The standard cost-benefit formula for safeguards is: ALE(before) - ALE(after) - Annual Cost of Safeguard. A positive result justifies the control financially. This is the core quantitative risk justification method tested on the CISSP."
+    },
+    {
+      "id": "d1_002",
+      "question": "Which of the following BEST describes the difference between due care and due diligence?",
+      "choices": {
+        "A": "Due care is a legal standard; due diligence is an ethical standard",
+        "B": "Due diligence is taking action to protect assets; due care is researching what actions to take",
+        "C": "Due care is taking reasonable protective actions; due diligence is investigating and understanding risks before acting",
+        "D": "They are synonymous and can be used interchangeably in a legal context"
+      },
+      "answer": "C",
+      "explanation": "Due care = doing the right thing (taking action, implementing controls). Due diligence = proving you understood the risk before acting (research, investigation). A common exam trap is reversing them."
+    },
+    {
+      "id": "d1_003",
+      "question": "A CISO discovers that a residual risk remains after implementing all cost-effective controls. What is the MOST appropriate response?",
+      "choices": {
+        "A": "Implement additional controls until residual risk reaches zero",
+        "B": "Accept and document the residual risk with senior management approval",
+        "C": "Transfer all residual risk through cyber insurance immediately",
+        "D": "Escalate to regulators since some risk remains"
+      },
+      "answer": "B",
+      "explanation": "It is impossible to eliminate all risk. Once cost-effective controls are in place, residual risk should be formally accepted and documented by senior management. Zero residual risk is neither achievable nor the goal of risk management."
+    },
+    {
+      "id": "d1_004",
+      "question": "According to the ISC2 Code of Ethics, which of the following MOST accurately reflects the order of priorities when a conflict arises?",
+      "choices": {
+        "A": "Client → Profession → Society → Self",
+        "B": "Society → Honesty → Client → Profession",
+        "C": "Employer → Society → Profession → Self",
+        "D": "Profession → Society → Client → Honesty"
+      },
+      "answer": "B",
+      "explanation": "The ISC2 Code of Ethics canons in priority order: (1) Protect society, (2) Act honorably, (3) Provide diligent service to principals (clients/employers), (4) Advance the profession. Society always comes first."
+    },
+    {
+      "id": "d1_005",
+      "question": "An organization wants to implement a security control that prevents a single employee from completing a fraudulent financial transaction without a co-conspirator. Which control BEST addresses this?",
+      "choices": {
+        "A": "Mandatory vacation",
+        "B": "Job rotation",
+        "C": "Separation of duties",
+        "D": "Least privilege"
+      },
+      "answer": "C",
+      "explanation": "Separation of duties divides a process among multiple people so no single individual can complete a fraudulent action alone. It is specifically designed to prevent single-person fraud. Mandatory vacation helps detect ongoing fraud; job rotation reduces long-term collusion risk."
+    },
+    {
+      "id": "d1_006",
+      "question": "A server with an asset value of $200,000 has an exposure factor of 0.25 for a ransomware attack. The attack is expected to occur twice per year. What is the ALE?",
+      "choices": {
+        "A": "$25,000",
+        "B": "$50,000",
+        "C": "$100,000",
+        "D": "$200,000"
+      },
+      "answer": "C",
+      "explanation": "SLE = Asset Value x EF = $200,000 x 0.25 = $50,000. ALE = SLE x ARO = $50,000 x 2 = $100,000 per year. Memorize: SLE = AV x EF; ALE = SLE x ARO."
+    },
+    {
+      "id": "d1_007",
+      "question": "Which document in the security policy hierarchy provides step-by-step instructions for completing a specific security task?",
+      "choices": {
+        "A": "Policy",
+        "B": "Standard",
+        "C": "Guideline",
+        "D": "Procedure"
+      },
+      "answer": "D",
+      "explanation": "Procedures are step-by-step operational instructions. Policy = high-level management intent (why). Standards = mandatory requirements (what). Guidelines = recommended practices (optional). Procedures = how to do it (step-by-step)."
+    },
+    {
+      "id": "d1_008",
+      "question": "What is the PRIMARY purpose of a Business Impact Analysis (BIA)?",
+      "choices": {
+        "A": "To document the IT assets that need to be backed up",
+        "B": "To identify critical business processes and the impact of disruption to them",
+        "C": "To create a disaster recovery plan for the organization",
+        "D": "To calculate the annual loss expectancy for all assets"
+      },
+      "answer": "B",
+      "explanation": "The BIA identifies critical business processes, determines the impact of disruption (financial, operational, reputational), and establishes RTO, RPO, and MTD values. It is the foundation for BCP/DRP development, not an IT backup plan."
+    },
+    {
+      "id": "d1_009",
+      "question": "Which type of risk analysis uses dollar amounts and mathematical formulas to express risk?",
+      "choices": {
+        "A": "Qualitative",
+        "B": "Quantitative",
+        "C": "Hybrid",
+        "D": "Delphi"
+      },
+      "answer": "B",
+      "explanation": "Quantitative risk analysis uses mathematical formulas and dollar values (AV, EF, SLE, ARO, ALE). Qualitative uses subjective ratings (High/Medium/Low). Delphi is a qualitative technique using expert consensus. Hybrid combines both approaches."
+    },
+    {
+      "id": "d1_010",
+      "question": "An organization's maximum tolerable downtime (MTD) for a critical system is 4 hours. Which of the following recovery time objectives would be ACCEPTABLE?",
+      "choices": {
+        "A": "RTO of 6 hours",
+        "B": "RTO of 4 hours",
+        "C": "RTO of 3 hours",
+        "D": "RTO of 5 hours"
+      },
+      "answer": "C",
+      "explanation": "RTO must be LESS THAN MTD. An RTO of 3 hours satisfies the requirement. If recovery takes longer than the MTD, the business cannot survive the outage. RTO = 4 hours equals MTD which is not a safe margin; best practice is RTO < MTD."
+    },
+    {
+      "id": "d1_011",
+      "question": "Which regulation requires US public companies to have independent external auditors assess and attest to the adequacy of internal financial controls?",
+      "choices": {
+        "A": "HIPAA",
+        "B": "GLBA",
+        "C": "SOX Section 404",
+        "D": "PCI DSS"
+      },
+      "answer": "C",
+      "explanation": "SOX Section 404 (Sarbanes-Oxley) requires management to assess and report on internal controls over financial reporting, with independent external auditor attestation. SOX Section 302 requires CEO/CFO to personally certify financial report accuracy."
+    },
+    {
+      "id": "d1_012",
+      "question": "An employee who discovers a security breach intentionally delays reporting it to avoid embarrassment. Under the ISC2 Code of Ethics, this MOST likely violates which canon?",
+      "choices": {
+        "A": "Advance and protect the profession",
+        "B": "Provide diligent and competent service to principals",
+        "C": "Act honorably, honestly, justly, responsibly, and legally",
+        "D": "Protect society, the commonwealth, and the infrastructure"
+      },
+      "answer": "C",
+      "explanation": "Intentionally delaying a breach report is dishonest and irresponsible, violating the 'act honorably and honestly' canon. Note: Canon 1 (protect society) is the highest priority, but the specific behavior described most directly violates Canon 2 (act honorably/honestly)."
+    },
+    {
+      "id": "d1_013",
+      "question": "A company experiences a ransomware attack. During the post-incident review, management asks what should have been done to PREVENT the attack. Which option represents a preventive administrative control?",
+      "choices": {
+        "A": "Installing endpoint detection and response (EDR) software",
+        "B": "Conducting regular security awareness training on phishing",
+        "C": "Deploying network segmentation to limit blast radius",
+        "D": "Implementing automated backups with offsite replication"
+      },
+      "answer": "B",
+      "explanation": "Security awareness training is a preventive ADMINISTRATIVE control (it changes human behavior). EDR is technical/preventive. Network segmentation is technical/preventive. Backups are a recovery control. The question asks for administrative preventive control specifically."
+    },
+    {
+      "id": "d1_014",
+      "question": "Which intellectual property protection applies to software source code by default, without requiring registration?",
+      "choices": {
+        "A": "Patent",
+        "B": "Trademark",
+        "C": "Copyright",
+        "D": "Trade secret"
+      },
+      "answer": "C",
+      "explanation": "Copyright protection applies automatically to original works of authorship, including software source code, as soon as they are created — no registration required. Patents require formal application, trademarks require use and often registration, trade secrets require active protection measures."
+    },
+    {
+      "id": "d1_015",
+      "question": "Which of the following risk response strategies does a company use when it purchases cyber liability insurance?",
+      "choices": {
+        "A": "Risk avoidance",
+        "B": "Risk acceptance",
+        "C": "Risk mitigation",
+        "D": "Risk transfer"
+      },
+      "answer": "D",
+      "explanation": "Purchasing insurance transfers the financial consequences of risk to a third party (the insurer). Note: the organization still retains the risk itself — only the financial impact is transferred. Risk cannot be fully transferred, only its financial consequences."
+    },
+    {
+      "id": "d1_016",
+      "question": "A company decides to discontinue its online payment processing service because the security risks are deemed too high and unacceptable. This is an example of which risk response?",
+      "choices": {
+        "A": "Risk mitigation",
+        "B": "Risk transfer",
+        "C": "Risk avoidance",
+        "D": "Risk acceptance"
+      },
+      "answer": "C",
+      "explanation": "Risk avoidance eliminates the risk by stopping the activity that creates it. Discontinuing the service removes the attack surface entirely. This is appropriate when the risk exceeds acceptable levels and no cost-effective controls are available."
+    },
+    {
+      "id": "d1_017",
+      "question": "The security policy hierarchy from MOST to LEAST authoritative is:",
+      "choices": {
+        "A": "Policy → Procedures → Standards → Guidelines → Baselines",
+        "B": "Standards → Policy → Baselines → Procedures → Guidelines",
+        "C": "Policy → Standards → Procedures → Guidelines → Baselines",
+        "D": "Policy → Standards → Baselines → Procedures → Guidelines"
+      },
+      "answer": "C",
+      "explanation": "The correct hierarchy is Policy (strategic, why) → Standards (mandatory rules, what) → Procedures (step-by-step instructions, how) → Guidelines (recommended, optional) → Baselines (minimum configuration standards). This order is frequently tested."
+    },
+    {
+      "id": "d1_018",
+      "question": "Which term describes the risk that remains AFTER security controls have been applied?",
+      "choices": {
+        "A": "Inherent risk",
+        "B": "Total risk",
+        "C": "Residual risk",
+        "D": "Control risk"
+      },
+      "answer": "C",
+      "explanation": "Residual risk = Total Risk - Controls Gap. It is the risk remaining after all controls are applied. Inherent risk is the raw risk with no controls. Total risk = Threats x Vulnerabilities x Asset Value (pre-control)."
+    },
+    {
+      "id": "d1_019",
+      "question": "An organization undergoes a full BCP test where staff are relocated to the alternate site and the primary site is shut down. What type of test is this?",
+      "choices": {
+        "A": "Tabletop exercise",
+        "B": "Parallel test",
+        "C": "Full interruption test",
+        "D": "Structured walkthrough"
+      },
+      "answer": "C",
+      "explanation": "A full interruption test involves actually failing over to the alternate site and shutting down primary operations. It is the most realistic but most disruptive test. Parallel test runs both sites simultaneously. Tabletop and structured walkthrough are discussion-based with no actual system failover."
+    },
+    {
+      "id": "d1_020",
+      "question": "Which European framework replaced the EU-US Safe Harbor arrangement for trans-Atlantic data transfers?",
+      "choices": {
+        "A": "OECD Privacy Principles",
+        "B": "GDPR",
+        "C": "EU Data Protection Directive",
+        "D": "EU-US Data Privacy Framework (via Privacy Shield)"
+      },
+      "answer": "B",
+      "explanation": "GDPR (General Data Protection Regulation) took effect in 2018 and replaced the EU Data Protection Directive. It established comprehensive requirements including opt-in consent, 72-hour breach notification, right to erasure, and data protection officers for qualifying organizations."
+    },
+    {
+      "id": "d1_021",
+      "question": "What is the PRIMARY reason organizations conduct mandatory vacation policies?",
+      "choices": {
+        "A": "To comply with labor law requirements",
+        "B": "To improve employee morale and reduce burnout",
+        "C": "To allow investigation of potential fraud during the employee's absence",
+        "D": "To cross-train staff on different functions"
+      },
+      "answer": "C",
+      "explanation": "Mandatory vacation (minimum 1 week) is a security control that forces an employee away from their duties, making it difficult to conceal ongoing fraud. It also allows auditors to review the absent employee's activities. Cross-training is a side benefit, not the primary purpose."
+    },
+    {
+      "id": "d1_022",
+      "question": "A security team is evaluating whether to implement a DLP solution. They determine that the ALE before the control is $500,000, the ALE after would be $100,000, and the annual cost of the DLP solution is $350,000. Should they implement it?",
+      "choices": {
+        "A": "Yes, because the ALE reduction is $400,000",
+        "B": "No, because the control costs more than the risk reduction it provides",
+        "C": "Yes, because any reduction in ALE justifies implementation",
+        "D": "No, because qualitative analysis should be used instead"
+      },
+      "answer": "B",
+      "explanation": "Safeguard value = ALE(before) - ALE(after) - Annual Cost = $500k - $100k - $350k = $50,000 negative. The control costs $350k but only saves $400k, resulting in a net $50k loss. The control is not cost-effective and should not be implemented based on this analysis."
+    },
+    {
+      "id": "d1_023",
+      "question": "Which term describes the maximum amount of time a business can survive without a critical system before permanent damage occurs?",
+      "choices": {
+        "A": "Recovery Time Objective (RTO)",
+        "B": "Recovery Point Objective (RPO)",
+        "C": "Maximum Tolerable Downtime (MTD)",
+        "D": "Mean Time to Repair (MTTR)"
+      },
+      "answer": "C",
+      "explanation": "MTD (also called MTO — Maximum Tolerable Outage) is the absolute maximum time a business can operate without a system before suffering irreparable harm (financial failure, regulatory non-compliance, etc.). RTO must be less than MTD."
+    },
+    {
+      "id": "d1_024",
+      "question": "Which framework is MOST appropriate for an organization that wants a governance structure that aligns IT security with business objectives and is commonly used by auditors?",
+      "choices": {
+        "A": "ISO 27001",
+        "B": "NIST SP 800-53",
+        "C": "COBIT",
+        "D": "PCI DSS"
+      },
+      "answer": "C",
+      "explanation": "COBIT (Control Objectives for Information and Related Technology) is designed to align IT governance with business objectives and is commonly used as an audit framework. ISO 27001 is for ISMS certification. NIST 800-53 is for US federal systems. PCI DSS is specific to payment cards."
+    },
+    {
+      "id": "d1_025",
+      "question": "A software company acquires a competitor. During due diligence, which activity BEST demonstrates 'due diligence' from an information security perspective?",
+      "choices": {
+        "A": "Patching all acquired systems within 30 days",
+        "B": "Conducting a thorough security assessment of the acquired company's systems and practices",
+        "C": "Integrating the acquired company into the existing security program immediately",
+        "D": "Requiring the acquired company to sign an NDA before the acquisition closes"
+      },
+      "answer": "B",
+      "explanation": "Due diligence means researching and understanding the risks before taking action. A comprehensive security assessment of the acquired company's systems, data, and practices before or during acquisition is the classic example of due diligence in an M&A context."
+    },
+    {
+      "id": "d1_026",
+      "question": "According to the NIST risk management process, what is the FIRST step in conducting a risk assessment?",
+      "choices": {
+        "A": "Identify threat sources and events",
+        "B": "Determine likelihood and impact",
+        "C": "Prepare — define purpose, scope, assumptions, and constraints",
+        "D": "Communicate results to decision makers"
+      },
+      "answer": "C",
+      "explanation": "NIST SP 800-30 defines four steps: 1) Prepare (define purpose, scope, assumptions), 2) Conduct (ID threats, vulnerabilities, likelihood, impact), 3) Communicate results, 4) Maintain the assessment. Preparation comes before any identification or analysis work."
+    },
+    {
+      "id": "d1_027",
+      "question": "Which of the following is a characteristic that makes qualitative risk analysis MOST useful compared to quantitative analysis?",
+      "choices": {
+        "A": "It produces exact dollar values for each risk",
+        "B": "It can be completed quickly and does not require precise asset valuations",
+        "C": "It eliminates subjectivity from the risk assessment process",
+        "D": "It provides legally defensible financial justifications for controls"
+      },
+      "answer": "B",
+      "explanation": "Qualitative analysis is faster, does not require precise financial data, and works well for prioritizing risks quickly. Its weakness is subjectivity. Quantitative analysis provides dollar values but requires accurate asset valuations and is more time-consuming."
+    },
+    {
+      "id": "d1_028",
+      "question": "An employee is terminated. What security action should be taken FIRST?",
+      "choices": {
+        "A": "Change all shared passwords the employee knew",
+        "B": "Conduct an exit interview to document knowledge transfer",
+        "C": "Immediately revoke all logical and physical access",
+        "D": "Archive and review the employee's email for the past 90 days"
+      },
+      "answer": "C",
+      "explanation": "The immediate priority upon termination is revoking all access (logical and physical) to prevent unauthorized activity. Exit interviews, email review, and password changes follow, but none can occur if the employee still has access during those processes."
+    },
+    {
+      "id": "d1_029",
+      "question": "A patent provides protection for an invention for how long from the date of application?",
+      "choices": {
+        "A": "10 years",
+        "B": "20 years",
+        "C": "70 years after the inventor's death",
+        "D": "Indefinitely as long as renewal fees are paid"
+      },
+      "answer": "B",
+      "explanation": "Patents provide protection for 20 years from the application date, after which the invention enters the public domain. Copyright = life + 70 years. Trademark = 10 years (renewable). Trade secret = unlimited if secret is maintained."
+    },
+    {
+      "id": "d1_030",
+      "question": "A threat to a web application has a likelihood of 'High' and an impact of 'Low'. In a qualitative risk matrix, this risk would MOST likely be rated as:",
+      "choices": {
+        "A": "Critical",
+        "B": "High",
+        "C": "Medium",
+        "D": "Low"
+      },
+      "answer": "C",
+      "explanation": "In a 3x3 qualitative risk matrix, High likelihood x Low impact typically yields a Medium rating. The combination reflects that while the event is likely, the damage is limited. This is a common exam scenario — risk = likelihood x impact."
+    }
+  ]
+}

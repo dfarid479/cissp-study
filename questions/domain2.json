@@ -1,0 +1,366 @@
+{
+  "domain": 2,
+  "name": "Asset Security",
+  "questions": [
+    {
+      "id": "d2_001",
+      "question": "An HR manager stores employee salary data on a file server. Under the data classification framework, who is responsible for classifying this data?",
+      "choices": {
+        "A": "The IT security team",
+        "B": "The file server administrator (data custodian)",
+        "C": "The HR manager who created and uses the data (data owner)",
+        "D": "The CISO, as data classification is an enterprise-wide security function"
+      },
+      "answer": "C",
+      "explanation": "The data owner — the business manager who creates and is accountable for the data — is responsible for classifying data and determining who may access it. The IT admin (custodian) implements the controls the owner specifies. The CISO sets the classification policy but does not classify individual datasets."
+    },
+    {
+      "id": "d2_002",
+      "question": "A hard drive from a decommissioned server that processed Top Secret government data is being repurposed for use in a lower-classification environment. Which sanitization method is MOST appropriate?",
+      "choices": {
+        "A": "Standard deletion using the operating system's delete function",
+        "B": "Clearing by overwriting with a pattern once",
+        "C": "Purging via degaussing followed by verification",
+        "D": "Relabeling the drive with the new classification level"
+      },
+      "answer": "C",
+      "explanation": "Purging (degaussing for magnetic media) is required when media that held highly classified data is moved to a lower-security environment. Standard deletion and single-overwrite clearing leave residual data recoverable with forensic tools. NIST SP 800-88 provides the authoritative guidance on sanitization levels."
+    },
+    {
+      "id": "d2_003",
+      "question": "Which of the following BEST describes the role of a data custodian?",
+      "choices": {
+        "A": "Classifies data and determines who may access it",
+        "B": "Implements and maintains technical controls protecting data as specified by the owner",
+        "C": "Accepts liability for data breaches involving their department",
+        "D": "Defines data retention schedules and disposal requirements"
+      },
+      "answer": "B",
+      "explanation": "The data custodian (typically IT/operations staff) implements and maintains the controls — backups, access controls, encryption — as directed by the data owner. The owner classifies data, defines access requirements, and bears ultimate responsibility. Retention schedules are defined by legal/compliance or the owner."
+    },
+    {
+      "id": "d2_004",
+      "question": "An organization is preparing to dispose of solid-state drives (SSDs) that stored Personally Identifiable Information (PII). Which method is MOST appropriate according to NIST SP 800-88?",
+      "choices": {
+        "A": "Formatting the drive using the OS format utility",
+        "B": "Overwriting all sectors three times with random data",
+        "C": "Cryptographic erasure by destroying the encryption key (if drive was encrypted)",
+        "D": "Placing the drives in a secure recycling bin"
+      },
+      "answer": "C",
+      "explanation": "For SSDs, traditional overwriting is unreliable due to wear-leveling and over-provisioning. NIST SP 800-88 recommends cryptographic erasure (destroying the encryption key, rendering data unreadable) as an effective method when the drive was encrypted. Physical destruction is the alternative for highest sensitivity."
+    },
+    {
+      "id": "d2_005",
+      "question": "Data classification in government environments uses which of the following levels from MOST to LEAST sensitive?",
+      "choices": {
+        "A": "Confidential → Secret → Top Secret → Unclassified",
+        "B": "Top Secret → Secret → Confidential → Unclassified",
+        "C": "Top Secret → Confidential → Secret → Unclassified",
+        "D": "Secret → Top Secret → Confidential → Unclassified"
+      },
+      "answer": "B",
+      "explanation": "US government classification from most to least sensitive: Top Secret (grave damage to national security) → Secret (serious damage) → Confidential (damage) → Unclassified (no sensitivity). Commercial equivalents: Confidential/Proprietary → Private → Sensitive → Public."
+    },
+    {
+      "id": "d2_006",
+      "question": "Which NIST publication provides guidelines for the protection and safeguarding of Personally Identifiable Information (PII)?",
+      "choices": {
+        "A": "NIST SP 800-53",
+        "B": "NIST SP 800-88",
+        "C": "NIST SP 800-122",
+        "D": "NIST SP 800-137"
+      },
+      "answer": "C",
+      "explanation": "NIST SP 800-122 defines PII and provides guidance on protecting it. SP 800-88 covers media sanitization. SP 800-53 provides security controls for federal systems. SP 800-137 covers continuous monitoring."
+    },
+    {
+      "id": "d2_007",
+      "question": "An employee photographs a whiteboard containing strategic business plans and emails it to themselves before leaving the company. From a data classification perspective, which control would have MOST directly prevented this?",
+      "choices": {
+        "A": "Data Loss Prevention (DLP) solution monitoring outbound email",
+        "B": "Properly labeling the whiteboard content with its classification level",
+        "C": "Conducting background checks on all employees",
+        "D": "Encrypting all data at rest on company servers"
+      },
+      "answer": "A",
+      "explanation": "The data was exfiltrated via email, so a DLP solution monitoring outbound email attachments or content would most directly have prevented or detected this specific exfiltration. Labeling helps awareness but wouldn't technically prevent the action. Encryption protects stored data, not data being emailed by authorized users."
+    },
+    {
+      "id": "d2_008",
+      "question": "What is data remanence?",
+      "choices": {
+        "A": "The process of backing up data to a secondary location",
+        "B": "The residual representation of data that remains on media after deletion or erasure attempts",
+        "C": "The legal requirement to retain data for a specified period",
+        "D": "The process of encrypting data before archiving it"
+      },
+      "answer": "B",
+      "explanation": "Data remanence refers to residual data that persists on storage media even after deletion or formatting. Magnetic media retains magnetic traces; SSDs retain data in over-provisioned cells. Sanitization (clearing, purging, or destruction) addresses data remanence based on the sensitivity level and intended media reuse."
+    },
+    {
+      "id": "d2_009",
+      "question": "Under GDPR, which of the following gives EU data subjects the right to have their personal data permanently deleted?",
+      "choices": {
+        "A": "Right to data portability",
+        "B": "Right to erasure (right to be forgotten)",
+        "C": "Right to restriction of processing",
+        "D": "Right to object"
+      },
+      "answer": "B",
+      "explanation": "The GDPR right to erasure (Article 17) — also called the 'right to be forgotten' — allows individuals to request permanent deletion of their personal data when it is no longer necessary, consent is withdrawn, or processing was unlawful."
+    },
+    {
+      "id": "d2_010",
+      "question": "An organization must comply with multiple regulations that have different data retention requirements for customer financial records: Regulation A requires 5 years, Regulation B requires 7 years. What retention period should the organization apply?",
+      "choices": {
+        "A": "5 years — the shorter period reduces storage costs",
+        "B": "6 years — an average of the two requirements",
+        "C": "7 years — the longer period satisfies both requirements",
+        "D": "Either period, as long as a documented justification exists"
+      },
+      "answer": "C",
+      "explanation": "When multiple regulations impose conflicting requirements, organizations must comply with the most restrictive (longest) requirement to satisfy all obligations. Retaining for only 5 years would violate Regulation B. The more conservative approach always wins."
+    },
+    {
+      "id": "d2_011",
+      "question": "What is the MAIN purpose of data labeling?",
+      "choices": {
+        "A": "To encrypt data according to its classification level",
+        "B": "To identify data by its classification so it can be handled according to appropriate policies",
+        "C": "To track who has accessed specific data assets",
+        "D": "To create an inventory of all organizational data"
+      },
+      "answer": "B",
+      "explanation": "Labeling makes classification visible so that users and systems know how to handle data appropriately — where it can be sent, stored, printed, and how it must be disposed of. Without labels, employees may inadvertently mishandle classified data even when they know the classification policies."
+    },
+    {
+      "id": "d2_012",
+      "question": "Which data state refers to information currently being processed by a CPU or stored in RAM?",
+      "choices": {
+        "A": "Data at rest",
+        "B": "Data in transit",
+        "C": "Data in use",
+        "D": "Data in archive"
+      },
+      "answer": "C",
+      "explanation": "Data in use (also called data in processing) refers to data actively being processed by a CPU or held in RAM. Data at rest is stored on persistent media. Data in transit is moving across a network. Each state requires different protective controls."
+    },
+    {
+      "id": "d2_013",
+      "question": "An organization retains customer records indefinitely 'just in case they are needed.' From a data governance perspective, this practice is MOST problematic because:",
+      "choices": {
+        "A": "It increases storage infrastructure costs unnecessarily",
+        "B": "It violates data minimization principles and expands the attack surface for breaches",
+        "C": "It makes data classification more difficult",
+        "D": "It prevents the data custodian from performing their duties effectively"
+      },
+      "answer": "B",
+      "explanation": "Data minimization (a core privacy principle in GDPR and OECD guidelines) requires retaining data only as long as necessary. Indefinite retention increases breach exposure, violates privacy regulations, and creates unnecessary liability. Destroy data securely when it is no longer needed."
+    },
+    {
+      "id": "d2_014",
+      "question": "What does 'scoping' mean in the context of selecting security controls?",
+      "choices": {
+        "A": "Determining the cost of implementing each control",
+        "B": "Identifying which controls from a baseline are applicable to a specific environment",
+        "C": "Customizing the strength of a control for a specific threat level",
+        "D": "Documenting the policies that govern each control"
+      },
+      "answer": "B",
+      "explanation": "Scoping identifies which controls from a standard baseline (e.g., NIST 800-53) are applicable to the specific organizational environment — eliminating controls that don't apply. Tailoring adjusts the selected controls to better fit the organization's needs. Together they customize a baseline without reinventing it."
+    },
+    {
+      "id": "d2_015",
+      "question": "A company stores sensitive customer credit card data on magnetic tape backups. The tapes are no longer needed. Which disposal method provides the HIGHEST assurance that the data cannot be recovered?",
+      "choices": {
+        "A": "Overwriting each tape with zeros three times",
+        "B": "Degaussing the tapes with a certified degausser",
+        "C": "Physical destruction — incinerating or shredding the tapes",
+        "D": "Storing the tapes in a locked cabinet indefinitely"
+      },
+      "answer": "C",
+      "explanation": "Physical destruction provides the highest assurance of data elimination. Degaussing is effective for magnetic media but can be imperfect if not properly certified. Overwriting tapes is unreliable due to format complexity. Storing locked is not disposal at all — it retains the data and the risk."
+    },
+    {
+      "id": "d2_016",
+      "question": "Under GDPR, an organization in the US that processes personal data of EU citizens must comply with GDPR requirements. This is an example of which GDPR principle?",
+      "choices": {
+        "A": "Data portability",
+        "B": "Extraterritorial scope",
+        "C": "Purpose limitation",
+        "D": "Data minimization"
+      },
+      "answer": "B",
+      "explanation": "GDPR has extraterritorial scope — it applies to any organization processing EU residents' personal data, regardless of where the organization is located. This is one of GDPR's most significant provisions, extending EU privacy protections globally."
+    },
+    {
+      "id": "d2_017",
+      "question": "Which of the following BEST describes the concept of 'tailoring' security controls?",
+      "choices": {
+        "A": "Selecting only the cheapest controls from a baseline",
+        "B": "Adjusting standard controls to better fit the specific operational environment and risk profile",
+        "C": "Removing all controls that are not legally required",
+        "D": "Rewriting security policies to match current control implementations"
+      },
+      "answer": "B",
+      "explanation": "Tailoring adjusts selected controls (from a scoped baseline) to fit the organization's specific environment — adding detail, adjusting parameters, or substituting compensating controls. It does not mean eliminating requirements; it means customizing standard controls to make them more effective or appropriate."
+    },
+    {
+      "id": "d2_018",
+      "question": "A cloud provider processes personal data on behalf of EU clients. Under GDPR, this provider is classified as a:",
+      "choices": {
+        "A": "Data Controller",
+        "B": "Data Subject",
+        "C": "Data Processor",
+        "D": "Data Owner"
+      },
+      "answer": "C",
+      "explanation": "Under GDPR: Data Controller = determines the purpose and means of processing. Data Processor = processes data on behalf of the controller (e.g., cloud provider, SaaS vendor). Data Subject = the individual whose data is processed. Processors must have a written contract (DPA) with the controller and are directly liable under GDPR."
+    },
+    {
+      "id": "d2_019",
+      "question": "Which of the following encryption algorithms is MOST appropriate for protecting sensitive data stored on removable USB drives?",
+      "choices": {
+        "A": "DES with a 56-bit key",
+        "B": "RC4 stream cipher",
+        "C": "AES-256",
+        "D": "MD5 hashing"
+      },
+      "answer": "C",
+      "explanation": "AES-256 is the current recommended standard for protecting sensitive data at rest, including removable media. DES (56-bit) and RC4 are broken/deprecated. MD5 is a hash function, not encryption — it provides integrity verification, not confidentiality."
+    },
+    {
+      "id": "d2_020",
+      "question": "An organization needs to classify a dataset containing employee names and salaries. In a commercial classification scheme, which label is MOST appropriate?",
+      "choices": {
+        "A": "Public",
+        "B": "Sensitive",
+        "C": "Confidential",
+        "D": "Top Secret"
+      },
+      "answer": "C",
+      "explanation": "Employee salary data is highly sensitive internal information — a clear candidate for 'Confidential' (the highest commercial classification level). 'Sensitive' is one level below. 'Public' would mean no harm if disclosed. 'Top Secret' is a government classification term."
+    },
+    {
+      "id": "d2_021",
+      "question": "A user finds a USB drive in the company parking lot and plugs it into their work computer out of curiosity. Which control would MOST effectively prevent this from becoming a security incident?",
+      "choices": {
+        "A": "Endpoint encryption of all company laptops",
+        "B": "Disabling USB ports via Group Policy (technical control)",
+        "C": "Security awareness training on the dangers of unknown media",
+        "D": "Requiring all users to use strong passwords"
+      },
+      "answer": "B",
+      "explanation": "Disabling USB ports via technical controls prevents unauthorized media from being connected regardless of user behavior or intent. While security awareness (C) addresses the human factor, a technical preventive control is more reliable. This is an example of a 'baiting' social engineering attack vector."
+    },
+    {
+      "id": "d2_022",
+      "question": "What is the PRIMARY purpose of a Configuration Management Database (CMDB)?",
+      "choices": {
+        "A": "To store encrypted backups of all critical systems",
+        "B": "To track and manage relationships between IT assets and their configurations throughout their lifecycle",
+        "C": "To provide a centralized authentication directory for all users",
+        "D": "To monitor network traffic for anomalous behavior"
+      },
+      "answer": "B",
+      "explanation": "A CMDB is a central repository for configuration items (CIs) and their relationships — hardware, software, services, documentation. It supports change management, incident management, and asset lifecycle management. It is a core component of IT Asset Management (ITAM)."
+    },
+    {
+      "id": "d2_023",
+      "question": "Which of the following is NOT a valid factor for classifying data?",
+      "choices": {
+        "A": "Sensitivity of the information",
+        "B": "Value of the information to the organization",
+        "C": "Cost of implementing controls to protect the data",
+        "D": "Regulatory or legal obligations associated with the data"
+      },
+      "answer": "C",
+      "explanation": "Classification is based on sensitivity, value, and legal/regulatory requirements — NOT on the cost of controls. The cost of controls is considered AFTER classification, when selecting appropriate safeguards. Classification drives control selection; cost does not drive classification."
+    },
+    {
+      "id": "d2_024",
+      "question": "A legal hold is issued for all employee communications related to ongoing litigation. This overrides which normal data governance practice?",
+      "choices": {
+        "A": "Data classification",
+        "B": "Data retention schedules",
+        "C": "Access control policies",
+        "D": "Encryption requirements"
+      },
+      "answer": "B",
+      "explanation": "A legal hold suspends normal data retention/destruction schedules for documents potentially relevant to litigation or regulatory investigation. Even if a retention policy says to delete data after 3 years, a legal hold prevents that destruction. Failing to preserve legally held data can result in spoliation sanctions."
+    },
+    {
+      "id": "d2_025",
+      "question": "When should an organization destroy sensitive data?",
+      "choices": {
+        "A": "Every five years as part of routine data hygiene",
+        "B": "When the data is no longer needed for its original purpose and all legal holds have expired",
+        "C": "Only when directed by the CISO during an annual review",
+        "D": "Immediately after the data is used for the first time"
+      },
+      "answer": "B",
+      "explanation": "Data should be securely destroyed when it is no longer needed for its original business purpose AND after any legal hold periods have expired. Retaining data beyond its useful life creates unnecessary risk and potential regulatory liability."
+    },
+    {
+      "id": "d2_026",
+      "question": "Which of the following BEST describes pseudonymization in the context of data privacy?",
+      "choices": {
+        "A": "Permanently removing all identifying information from a dataset",
+        "B": "Replacing identifying data with artificial identifiers, while retaining the ability to re-identify with additional information",
+        "C": "Encrypting personal data so it cannot be read without a key",
+        "D": "Splitting data into fragments stored in different locations"
+      },
+      "answer": "B",
+      "explanation": "Pseudonymization replaces direct identifiers (name, SSN) with pseudonyms/tokens, but the mapping is retained separately — so re-identification is possible with the right key. GDPR treats pseudonymized data as still personal data. Anonymization fully removes the ability to re-identify, making GDPR inapplicable."
+    },
+    {
+      "id": "d2_027",
+      "question": "The data lifecycle phase where the GREATEST exposure to unauthorized disclosure typically occurs is:",
+      "choices": {
+        "A": "Creation",
+        "B": "Storage",
+        "C": "Sharing/transmission",
+        "D": "Destruction"
+      },
+      "answer": "C",
+      "explanation": "Data in transit (being shared or transmitted) faces the greatest exposure to interception and unauthorized disclosure. Network-based attacks, sniffing, and MITM attacks target data during transmission. This is why encryption in transit (TLS, IPSec, VPN) is critical."
+    },
+    {
+      "id": "d2_028",
+      "question": "Which privacy principle requires that personal data only be used for the purpose for which it was originally collected?",
+      "choices": {
+        "A": "Data minimization",
+        "B": "Purpose limitation",
+        "C": "Storage limitation",
+        "D": "Integrity and confidentiality"
+      },
+      "answer": "B",
+      "explanation": "Purpose limitation (GDPR Article 5(1)(b)) requires that data collected for a specific purpose not be used for incompatible secondary purposes without additional consent. Data minimization limits the amount of data collected. Storage limitation addresses how long data is retained."
+    },
+    {
+      "id": "d2_029",
+      "question": "An organization's policy requires that all laptops containing sensitive data be encrypted. Which data state does this control PRIMARILY protect?",
+      "choices": {
+        "A": "Data in use",
+        "B": "Data in transit",
+        "C": "Data at rest",
+        "D": "Data in archive"
+      },
+      "answer": "C",
+      "explanation": "Full disk encryption (FDE) protects data at rest on the laptop's storage. If the laptop is lost or stolen, the data remains unreadable without the encryption key. It does not protect data in transit (that requires TLS/VPN) or data in use (RAM is typically unencrypted during processing)."
+    },
+    {
+      "id": "d2_030",
+      "question": "Under GDPR, how quickly must a data breach be reported to the supervisory authority once it has been discovered?",
+      "choices": {
+        "A": "24 hours",
+        "B": "48 hours",
+        "C": "72 hours",
+        "D": "7 days"
+      },
+      "answer": "C",
+      "explanation": "GDPR Article 33 requires organizations to report personal data breaches to the supervisory authority within 72 hours of becoming aware of the breach, where feasible. If notification exceeds 72 hours, reasons for the delay must be provided. Breaches posing high risk to individuals must also be communicated to those individuals without undue delay."
+    }
+  ]
+}

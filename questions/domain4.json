@@ -1,0 +1,366 @@
+{
+  "domain": 4,
+  "name": "Communication and Network Security",
+  "questions": [
+    {
+      "id": "d4_001",
+      "question": "A packet arrives at a router. At which OSI layer does the router make its forwarding decision?",
+      "choices": {
+        "A": "Layer 1 — Physical",
+        "B": "Layer 2 — Data Link",
+        "C": "Layer 3 — Network",
+        "D": "Layer 4 — Transport"
+      },
+      "answer": "C",
+      "explanation": "Routers operate at Layer 3 (Network) and make forwarding decisions based on IP addresses. Switches operate at Layer 2 using MAC addresses. Hubs operate at Layer 1 (broadcast to all ports). Layer 4 devices (like some firewalls) inspect transport-layer information such as ports."
+    },
+    {
+      "id": "d4_002",
+      "question": "Which wireless security protocol is considered BROKEN and should NEVER be used?",
+      "choices": {
+        "A": "WPA2 with AES/CCMP",
+        "B": "WPA3 with SAE",
+        "C": "WPA with TKIP",
+        "D": "WEP"
+      },
+      "answer": "D",
+      "explanation": "WEP (Wired Equivalent Privacy) uses RC4 with a weak IV (Initialization Vector) scheme and has been completely broken — it can be cracked in minutes with readily available tools. WPA with TKIP is weak but not as trivially broken. WPA2 with AES is the current standard. WPA3 is the newest."
+    },
+    {
+      "id": "d4_003",
+      "question": "Which IPSec header provides confidentiality (encryption) AND authentication for network traffic?",
+      "choices": {
+        "A": "AH (Authentication Header)",
+        "B": "ESP (Encapsulating Security Payload)",
+        "C": "IKE (Internet Key Exchange)",
+        "D": "ISAKMP"
+      },
+      "answer": "B",
+      "explanation": "ESP provides both encryption (confidentiality) AND authentication/integrity. AH provides only authentication and integrity — no encryption. IKE/ISAKMP are used for IPSec key negotiation, not data protection. When both confidentiality and integrity are needed, ESP is the correct choice."
+    },
+    {
+      "id": "d4_004",
+      "question": "An attacker sends a flood of SYN packets to a web server without completing the TCP handshake. What type of attack is this?",
+      "choices": {
+        "A": "Smurf attack",
+        "B": "SYN flood (DoS)",
+        "C": "Session hijacking",
+        "D": "ARP spoofing"
+      },
+      "answer": "B",
+      "explanation": "A SYN flood exploits the TCP three-way handshake: the attacker sends many SYN packets but never completes with ACK, filling the server's half-open connection table until it is exhausted and cannot accept legitimate connections. Smurf uses ICMP broadcast amplification. Session hijacking takes over an established session."
+    },
+    {
+      "id": "d4_005",
+      "question": "What is the PRIMARY security difference between RADIUS and TACACS+?",
+      "choices": {
+        "A": "RADIUS uses TCP; TACACS+ uses UDP",
+        "B": "RADIUS encrypts the entire packet; TACACS+ encrypts only the password",
+        "C": "TACACS+ encrypts the entire packet; RADIUS encrypts only the password field",
+        "D": "They are functionally equivalent with no meaningful security difference"
+      },
+      "answer": "C",
+      "explanation": "TACACS+ (Cisco proprietary, TCP) encrypts the ENTIRE payload, including username, authorization, and accounting data. RADIUS (open standard, UDP) encrypts ONLY the password field. TACACS+ also separates AAA functions, allowing granular authorization. This is a critical exam distinction."
+    },
+    {
+      "id": "d4_006",
+      "question": "A network firewall is configured to examine both the packet headers and track connection state to allow return traffic for established sessions. What type of firewall is this?",
+      "choices": {
+        "A": "Packet filtering firewall",
+        "B": "Stateful inspection firewall",
+        "C": "Application proxy firewall",
+        "D": "Next-generation firewall (NGFW)"
+      },
+      "answer": "B",
+      "explanation": "A stateful inspection firewall tracks connection state (SYN, SYN-ACK, established, etc.) and allows return traffic for established sessions without requiring explicit outbound rules. Simple packet filters are stateless and cannot distinguish between new and established connections."
+    },
+    {
+      "id": "d4_007",
+      "question": "DNS poisoning allows an attacker to achieve which outcome?",
+      "choices": {
+        "A": "Intercept and read encrypted DNS traffic",
+        "B": "Redirect users to malicious IP addresses by corrupting DNS cache entries",
+        "C": "Prevent legitimate DNS servers from resolving queries",
+        "D": "Enumerate all hostnames in a DNS zone"
+      },
+      "answer": "B",
+      "explanation": "DNS poisoning (cache poisoning) corrupts a DNS resolver's cache so that legitimate domain name queries return malicious IP addresses, redirecting users to fake websites for phishing or malware delivery. DNSSEC (DNS Security Extensions) uses digital signatures to prevent this attack."
+    },
+    {
+      "id": "d4_008",
+      "question": "Which IPSec mode encrypts the ENTIRE original IP packet, including the original header, and adds a new IP header?",
+      "choices": {
+        "A": "Transport mode",
+        "B": "Tunnel mode",
+        "C": "Aggressive mode",
+        "D": "Main mode"
+      },
+      "answer": "B",
+      "explanation": "IPSec Tunnel mode encrypts the entire original IP packet (header + payload) and encapsulates it with a new IP header. Used for VPNs between gateways. Transport mode encrypts only the payload, leaving the original IP header visible. Used for end-to-end host communication."
+    },
+    {
+      "id": "d4_009",
+      "question": "An organization wants to implement port-based network access control requiring all devices to authenticate before receiving network access. Which standard should they implement?",
+      "choices": {
+        "A": "WPA2-Personal (PSK)",
+        "B": "802.1X with RADIUS",
+        "C": "CHAP over PPP",
+        "D": "MAC address filtering"
+      },
+      "answer": "B",
+      "explanation": "IEEE 802.1X is the standard for port-based Network Access Control (NAC). It requires devices to authenticate (via RADIUS server) before the switch port is enabled. Supplicant (device) → Authenticator (switch) → Authentication Server (RADIUS). MAC filtering is easily bypassed by MAC spoofing."
+    },
+    {
+      "id": "d4_010",
+      "question": "What layer of the OSI model do SSL/TLS primarily operate at?",
+      "choices": {
+        "A": "Layer 2 — Data Link",
+        "B": "Layer 3 — Network",
+        "C": "Layer 4/5 — Transport/Session",
+        "D": "Layer 7 — Application"
+      },
+      "answer": "C",
+      "explanation": "SSL/TLS operates at the Transport/Session layer boundary (Layers 4-5), sitting above TCP but below application protocols. It is transparent to most application protocols, providing encryption and authentication for HTTPS, SMTPS, LDAPS, etc. IPSec operates at Layer 3."
+    },
+    {
+      "id": "d4_011",
+      "question": "An attacker sends a specially crafted email containing a fake ARP reply that maps the gateway's IP address to the attacker's MAC address. What attack is this?",
+      "choices": {
+        "A": "IP spoofing",
+        "B": "DNS poisoning",
+        "C": "ARP spoofing/poisoning",
+        "D": "Session hijacking"
+      },
+      "answer": "C",
+      "explanation": "ARP (Address Resolution Protocol) spoofing/poisoning sends fake ARP replies to associate the attacker's MAC address with a legitimate IP (such as the gateway). This enables man-in-the-middle attacks on the local network by intercepting traffic intended for the gateway. Defenses: Dynamic ARP Inspection (DAI), static ARP entries."
+    },
+    {
+      "id": "d4_012",
+      "question": "What is the primary purpose of a DMZ (Demilitarized Zone) in network architecture?",
+      "choices": {
+        "A": "To provide wireless access to internal resources",
+        "B": "To host public-facing services while isolating them from the internal network",
+        "C": "To encrypt all traffic between external users and internal systems",
+        "D": "To monitor and log all network traffic entering the organization"
+      },
+      "answer": "B",
+      "explanation": "A DMZ is a network segment between external and internal networks that hosts public-facing services (web servers, mail servers, DNS). Compromise of a DMZ host does not directly expose the internal network. Typically created with two firewalls or a multi-homed firewall."
+    },
+    {
+      "id": "d4_013",
+      "question": "DKIM (DomainKeys Identified Mail) provides which email security service?",
+      "choices": {
+        "A": "Encrypts email content during transit",
+        "B": "Digitally signs outgoing email to verify the sending domain",
+        "C": "Lists authorized mail servers for a domain",
+        "D": "Quarantines emails that fail authentication checks"
+      },
+      "answer": "B",
+      "explanation": "DKIM adds a cryptographic digital signature to outgoing email, allowing receiving servers to verify that email was sent from and hasn't been tampered with by an authorized system for that domain. SPF lists authorized mail servers. DMARC defines policy for handling SPF/DKIM failures. Together SPF+DKIM+DMARC combat email spoofing."
+    },
+    {
+      "id": "d4_014",
+      "question": "Which of the following BEST describes split tunneling in a VPN configuration?",
+      "choices": {
+        "A": "Two VPN tunnels established simultaneously for redundancy",
+        "B": "VPN traffic is encrypted end-to-end before reaching the tunnel gateway",
+        "C": "Only traffic destined for the corporate network goes through the VPN; all other traffic routes directly to the internet",
+        "D": "The VPN session is divided between two users for load balancing"
+      },
+      "answer": "C",
+      "explanation": "Split tunneling allows remote users to simultaneously access the corporate VPN and the public internet directly. Security concern: infected endpoints can introduce malware from the internet directly to the corporate network. Full tunneling routes ALL traffic through the VPN, providing better security but more bandwidth use."
+    },
+    {
+      "id": "d4_015",
+      "question": "What does a Web Application Firewall (WAF) protect against that a traditional network firewall typically cannot?",
+      "choices": {
+        "A": "Network-level DoS attacks",
+        "B": "Unauthorized port access",
+        "C": "Application-layer attacks like SQL injection and XSS in HTTP traffic",
+        "D": "Malicious executables delivered via email attachments"
+      },
+      "answer": "C",
+      "explanation": "A WAF inspects HTTP/HTTPS content at Layer 7 to detect and block application-layer attacks (SQL injection, XSS, CSRF, etc.) that appear within legitimate traffic on standard ports. Traditional firewalls operate at Layers 3-4 and cannot inspect application content within HTTPS sessions."
+    },
+    {
+      "id": "d4_016",
+      "question": "Which protocol is used to dynamically assign IP addresses to network hosts?",
+      "choices": {
+        "A": "DNS",
+        "B": "DHCP",
+        "C": "ARP",
+        "D": "ICMP"
+      },
+      "answer": "B",
+      "explanation": "DHCP (Dynamic Host Configuration Protocol, UDP ports 67/68) dynamically assigns IP addresses, subnet masks, gateways, and DNS server addresses to hosts. A rogue DHCP server attack can assign malicious gateway/DNS settings to redirect traffic. Defense: DHCP snooping on managed switches."
+    },
+    {
+      "id": "d4_017",
+      "question": "In a VLAN architecture, what prevents a host on VLAN 10 from directly communicating with a host on VLAN 20?",
+      "choices": {
+        "A": "Encryption between the VLANs",
+        "B": "VLANs create separate Layer 2 broadcast domains; inter-VLAN routing requires a Layer 3 device (router/firewall)",
+        "C": "VLAN access control lists prevent all inter-VLAN traffic",
+        "D": "The physical separation of switch hardware"
+      },
+      "answer": "B",
+      "explanation": "VLANs segment Layer 2 broadcast domains — hosts on different VLANs cannot communicate at Layer 2. To communicate across VLANs, traffic must be routed through a Layer 3 device (router or multilayer switch), allowing a firewall to inspect and control inter-VLAN traffic. VLANs are NOT a substitute for firewalls."
+    },
+    {
+      "id": "d4_018",
+      "question": "Which attack does DNSSEC defend against?",
+      "choices": {
+        "A": "DDoS attacks targeting DNS servers",
+        "B": "DNS cache poisoning / spoofing",
+        "C": "Unauthorized zone transfers",
+        "D": "DNS amplification attacks"
+      },
+      "answer": "B",
+      "explanation": "DNSSEC adds digital signatures to DNS records, allowing resolvers to verify that DNS responses are authentic and have not been tampered with. This directly prevents cache poisoning/spoofing. DNSSEC does not protect against DDoS or amplification attacks — those require other controls."
+    },
+    {
+      "id": "d4_019",
+      "question": "Which of the following OSI layers is responsible for end-to-end reliable delivery and flow control?",
+      "choices": {
+        "A": "Layer 2 — Data Link",
+        "B": "Layer 3 — Network",
+        "C": "Layer 4 — Transport",
+        "D": "Layer 5 — Session"
+      },
+      "answer": "C",
+      "explanation": "Layer 4 (Transport) — TCP provides reliable, ordered, error-checked delivery with flow control and congestion control. UDP provides unreliable, connectionless delivery. Layer 3 handles logical addressing (IP). Layer 2 handles physical addressing (MAC). Layer 5 manages sessions."
+    },
+    {
+      "id": "d4_020",
+      "question": "An IDS generates alerts for legitimate business traffic, causing analysts to spend time investigating non-events. This is known as:",
+      "choices": {
+        "A": "True positive",
+        "B": "True negative",
+        "C": "False positive",
+        "D": "False negative"
+      },
+      "answer": "C",
+      "explanation": "A false positive occurs when the IDS alerts on legitimate (non-malicious) traffic. It is also called a Type I error. False negatives (missed attacks) are more dangerous from a security standpoint. False positives cause alert fatigue and wasted analyst time. Reducing false positives requires tuning and whitelisting."
+    },
+    {
+      "id": "d4_021",
+      "question": "Which remote access protocol is considered INSECURE because it transmits credentials and all session data in plaintext?",
+      "choices": {
+        "A": "SSH (Secure Shell)",
+        "B": "SFTP",
+        "C": "Telnet",
+        "D": "IPSec"
+      },
+      "answer": "C",
+      "explanation": "Telnet transmits all data including usernames and passwords in unencrypted plaintext — easily captured by network sniffers. SSH (Secure Shell) is the secure replacement for Telnet, providing encrypted authentication and session data. FTP is similarly insecure; use SFTP or FTPS instead."
+    },
+    {
+      "id": "d4_022",
+      "question": "What type of network attack involves an attacker intercepting communications between two parties, allowing them to read and potentially modify data without either party's knowledge?",
+      "choices": {
+        "A": "Replay attack",
+        "B": "On-path (Man-in-the-Middle) attack",
+        "C": "Smurf attack",
+        "D": "Session fixation"
+      },
+      "answer": "B",
+      "explanation": "An on-path (MITM) attack positions the attacker between two communicating parties to intercept, read, and potentially modify traffic. ARP spoofing and DNS poisoning are common techniques to establish a MITM position. TLS certificates and mutual authentication help prevent MITM attacks."
+    },
+    {
+      "id": "d4_023",
+      "question": "What is the purpose of 802.1X in a wired network environment?",
+      "choices": {
+        "A": "To define the physical cable standards for Gigabit Ethernet",
+        "B": "To provide port-based Network Access Control, requiring authentication before granting network access",
+        "C": "To encrypt all traffic between hosts on the same LAN segment",
+        "D": "To define VLAN tagging standards for switches"
+      },
+      "answer": "B",
+      "explanation": "802.1X is an IEEE standard for port-based NAC that works on both wired and wireless networks. A supplicant (client) must authenticate to an authenticator (switch/AP), which queries an authentication server (RADIUS). If authentication fails, the port is blocked or placed in a guest VLAN."
+    },
+    {
+      "id": "d4_024",
+      "question": "Which attack sends ICMP echo requests to a network broadcast address with the source IP spoofed as the victim, causing all hosts on the network to flood the victim with replies?",
+      "choices": {
+        "A": "SYN flood",
+        "B": "Teardrop attack",
+        "C": "Smurf attack",
+        "D": "Land attack"
+      },
+      "answer": "C",
+      "explanation": "A Smurf attack amplifies a DoS attack by sending ICMP echo requests to a broadcast address with a spoofed source IP (the victim). All hosts on the subnet reply to the victim, amplifying the attack by the number of hosts. Modern networks disable directed broadcast to prevent this."
+    },
+    {
+      "id": "d4_025",
+      "question": "What does SASE (Secure Access Service Edge) represent in modern network security?",
+      "choices": {
+        "A": "A hardware appliance combining firewall and VPN concentrator functions",
+        "B": "A cloud-delivered security framework converging network and security services at the edge",
+        "C": "A protocol for securing wireless access points",
+        "D": "A network segmentation standard for data centers"
+      },
+      "answer": "B",
+      "explanation": "SASE (added to the 2024 CISSP exam outline) converges networking (SD-WAN) and security (ZTNA, CASB, SWG, FWaaS) into a cloud-delivered service. It enables secure access regardless of location, supporting the remote workforce and cloud-first environments. It replaces traditional hub-and-spoke network models."
+    },
+    {
+      "id": "d4_026",
+      "question": "Which email authentication mechanism publishes a list of authorized mail servers for a domain in DNS, allowing receiving servers to verify the sending server is legitimate?",
+      "choices": {
+        "A": "DKIM",
+        "B": "SPF",
+        "C": "DMARC",
+        "D": "S/MIME"
+      },
+      "answer": "B",
+      "explanation": "SPF (Sender Policy Framework) is a DNS TXT record listing IP addresses/hostnames authorized to send email for a domain. Receiving mail servers check if the sending server's IP matches the SPF record. DKIM adds a digital signature. DMARC defines policy for handling SPF/DKIM failures. S/MIME encrypts/signs email content."
+    },
+    {
+      "id": "d4_027",
+      "question": "A company wants to ensure that a disgruntled employee in the server room cannot eavesdrop on Ethernet cable traffic. Which control MOST directly prevents this?",
+      "choices": {
+        "A": "Installing a stateful inspection firewall",
+        "B": "Encrypting traffic using TLS/IPSec between communicating systems",
+        "C": "Implementing MAC address filtering on switches",
+        "D": "Using shielded twisted pair (STP) cables"
+      },
+      "answer": "B",
+      "explanation": "End-to-end encryption (TLS for application traffic, IPSec for network traffic) ensures that even if someone can capture the raw packets on the wire, they cannot read the content. Physical controls limit access, but encryption is the direct countermeasure to eavesdropping even by someone with physical access."
+    },
+    {
+      "id": "d4_028",
+      "question": "What is the key security difference between an IDS and an IPS?",
+      "choices": {
+        "A": "IDS is hardware-based; IPS is software-based",
+        "B": "IDS detects and alerts; IPS detects and actively blocks malicious traffic",
+        "C": "IPS uses signature-based detection; IDS uses anomaly-based detection",
+        "D": "IDS monitors network traffic; IPS monitors host activity only"
+      },
+      "answer": "B",
+      "explanation": "IDS (Intrusion Detection System) is passive — it monitors traffic, detects attacks, and generates alerts but does not block traffic. IPS (Intrusion Prevention System) is inline — it detects AND actively blocks or drops malicious traffic in real-time. The tradeoff: IPS false positives can block legitimate traffic."
+    },
+    {
+      "id": "d4_029",
+      "question": "Which protocol did SSH replace as the preferred method for secure remote administration?",
+      "choices": {
+        "A": "SNMP",
+        "B": "RDP",
+        "C": "Telnet",
+        "D": "HTTP"
+      },
+      "answer": "C",
+      "explanation": "SSH (Secure Shell, port 22) replaced Telnet (port 23) as the standard for secure remote terminal access. Telnet transmits all data including passwords in plaintext. SSH provides strong encryption, host authentication, and supports tunneling, SFTP, and SCP for secure file transfer."
+    },
+    {
+      "id": "d4_030",
+      "question": "A network topology where all nodes connect to a central device (switch or hub) is called a:",
+      "choices": {
+        "A": "Bus topology",
+        "B": "Ring topology",
+        "C": "Star topology",
+        "D": "Mesh topology"
+      },
+      "answer": "C",
+      "explanation": "Star topology connects all nodes to a central device (hub or switch). Most common in modern networks. Advantages: easy troubleshooting, single device failure doesn't take down all nodes. Disadvantage: the central device is a single point of failure for the entire network. Mesh topology has every node interconnected — maximum redundancy."
+    }
+  ]
+}

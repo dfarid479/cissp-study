@@ -1,0 +1,366 @@
+{
+  "domain": 3,
+  "name": "Security Architecture and Engineering",
+  "questions": [
+    {
+      "id": "d3_001",
+      "question": "Which security model uses the rules 'No Read Up' and 'No Write Down' to protect classified information?",
+      "choices": {
+        "A": "Biba Integrity Model",
+        "B": "Clark-Wilson Integrity Model",
+        "C": "Bell-LaPadula Confidentiality Model",
+        "D": "Brewer-Nash (Chinese Wall) Model"
+      },
+      "answer": "C",
+      "explanation": "Bell-LaPadula protects CONFIDENTIALITY: No Read Up (Simple Security Property — subjects cannot read above their clearance) and No Write Down (Star Property — subjects cannot write to a lower level, preventing information leakage). Biba is the integrity model with opposite rules."
+    },
+    {
+      "id": "d3_002",
+      "question": "A financial services firm implements a model that prevents a consultant who has accessed Company A's data from also accessing Company B's data, which competes with Company A. This is an example of which security model?",
+      "choices": {
+        "A": "Bell-LaPadula",
+        "B": "Biba",
+        "C": "Brewer-Nash (Chinese Wall)",
+        "D": "Clark-Wilson"
+      },
+      "answer": "C",
+      "explanation": "The Brewer-Nash (Chinese Wall) model prevents conflict of interest by prohibiting access to competing organizations' data once you have accessed one competitor's data. It is designed for financial/consulting environments where handling multiple competing clients creates conflict of interest risks."
+    },
+    {
+      "id": "d3_003",
+      "question": "Which symmetric encryption algorithm is currently considered the strongest and is the US government's standard for protecting classified information up to Top Secret?",
+      "choices": {
+        "A": "3DES (Triple-DES)",
+        "B": "Blowfish",
+        "C": "AES (Advanced Encryption Standard)",
+        "D": "RC4"
+      },
+      "answer": "C",
+      "explanation": "AES (Rijndael) supports 128, 192, and 256-bit keys and is the NIST-approved standard. AES-256 is approved for US government Top Secret data. 3DES is deprecated. RC4 is broken (used in WEP). Blowfish is functional but replaced by AES in modern implementations."
+    },
+    {
+      "id": "d3_004",
+      "question": "A digital signature on a document provides which of the following security properties?",
+      "choices": {
+        "A": "Confidentiality and availability",
+        "B": "Authentication, integrity, and non-repudiation",
+        "C": "Availability and integrity only",
+        "D": "Confidentiality, authentication, and availability"
+      },
+      "answer": "B",
+      "explanation": "A digital signature uses the sender's private key to sign a hash of the message. This provides: Authentication (proves who signed it), Integrity (any modification invalidates the signature), and Non-repudiation (signer cannot deny signing since only they have their private key). It does NOT provide confidentiality."
+    },
+    {
+      "id": "d3_005",
+      "question": "In asymmetric cryptography, if Alice wants to send a CONFIDENTIAL message to Bob that only Bob can read, which key does Alice use to encrypt?",
+      "choices": {
+        "A": "Alice's private key",
+        "B": "Alice's public key",
+        "C": "Bob's private key",
+        "D": "Bob's public key"
+      },
+      "answer": "D",
+      "explanation": "For confidentiality (only the intended recipient can decrypt): encrypt with the RECIPIENT'S PUBLIC key. Bob decrypts with his own private key. For authentication/signing: sign with YOUR OWN PRIVATE key; recipient verifies with your public key. The rule: public key encrypts, private key decrypts."
+    },
+    {
+      "id": "d3_006",
+      "question": "Which hash algorithm should NO LONGER be used for security-critical applications due to known collision vulnerabilities?",
+      "choices": {
+        "A": "SHA-256",
+        "B": "SHA-3",
+        "C": "SHA-1",
+        "D": "HMAC-SHA256"
+      },
+      "answer": "C",
+      "explanation": "SHA-1 (160-bit) has been practically broken since 2017 (Google's SHAttered attack demonstrated a collision). It should not be used for certificates, digital signatures, or integrity verification. MD5 is also broken. Current standard is SHA-256 or SHA-3 for cryptographic purposes."
+    },
+    {
+      "id": "d3_007",
+      "question": "What is the purpose of a Certificate Revocation List (CRL)?",
+      "choices": {
+        "A": "To list all valid certificates issued by a Certificate Authority",
+        "B": "To publish a list of certificates that have been revoked before their expiration date",
+        "C": "To schedule the renewal of certificates approaching their expiration date",
+        "D": "To register public keys with the Certificate Authority"
+      },
+      "answer": "B",
+      "explanation": "A CRL is published by a CA and lists certificates that have been revoked before their expiration — due to compromise, key loss, or policy violation. OCSP (Online Certificate Status Protocol) is the real-time alternative. Relying parties must check CRL/OCSP before trusting a certificate."
+    },
+    {
+      "id": "d3_008",
+      "question": "A system using hybrid cryptography for a TLS connection uses asymmetric cryptography for which purpose?",
+      "choices": {
+        "A": "Encrypting the bulk data transfer",
+        "B": "Generating hash values for data integrity",
+        "C": "Exchanging the symmetric session key securely",
+        "D": "Compressing the data before transmission"
+      },
+      "answer": "C",
+      "explanation": "In hybrid cryptography (used by TLS, S/MIME, PGP): asymmetric cryptography securely exchanges the symmetric session key. Symmetric encryption (AES) then encrypts the actual data — providing speed for bulk encryption. This combines the security of asymmetric with the speed of symmetric."
+    },
+    {
+      "id": "d3_009",
+      "question": "Which fire suppression system type is MOST recommended for data centers because it minimizes accidental water discharge?",
+      "choices": {
+        "A": "Wet pipe sprinkler system",
+        "B": "Dry pipe sprinkler system",
+        "C": "Pre-action sprinkler system",
+        "D": "Halon flooding system"
+      },
+      "answer": "C",
+      "explanation": "Pre-action systems require two conditions to discharge water: (1) detection of heat/smoke activates pressurization, then (2) individual sprinkler heads must reach activation temperature. This dual-stage approach minimizes accidental discharge from a single point of failure, making it the preferred choice for data centers."
+    },
+    {
+      "id": "d3_010",
+      "question": "An attacker monitors the power consumption of a cryptographic device to extract the secret key. This is an example of which attack type?",
+      "choices": {
+        "A": "Brute force attack",
+        "B": "Birthday attack",
+        "C": "Side-channel attack",
+        "D": "Meet-in-the-middle attack"
+      },
+      "answer": "C",
+      "explanation": "A side-channel attack exploits information gained from the physical implementation of a cryptographic system — power consumption, timing, electromagnetic emissions, or acoustic signals — rather than attacking the algorithm mathematically. Power analysis (DPA/SPA) is a classic side-channel attack."
+    },
+    {
+      "id": "d3_011",
+      "question": "The Biba integrity model rule 'No Write Up' means:",
+      "choices": {
+        "A": "A subject cannot read data at a higher integrity level",
+        "B": "A subject cannot write data to a higher integrity level than their own",
+        "C": "A subject cannot modify objects at any integrity level",
+        "D": "A subject cannot write data to a lower integrity level"
+      },
+      "answer": "B",
+      "explanation": "Biba's 'No Write Up' (*-integrity property) prevents a subject from writing to an object at a higher integrity level, preventing contamination of high-integrity data with lower-integrity data. 'No Read Down' prevents reading lower-integrity data that could corrupt decision-making. Biba is the integrity counterpart to Bell-LaPadula."
+    },
+    {
+      "id": "d3_012",
+      "question": "What is the minimum recommended RSA key length for new implementations?",
+      "choices": {
+        "A": "512-bit",
+        "B": "1024-bit",
+        "C": "2048-bit",
+        "D": "4096-bit is the only acceptable option"
+      },
+      "answer": "C",
+      "explanation": "NIST recommends a minimum of 2048-bit RSA keys for current implementations. 1024-bit RSA is considered broken. 512-bit is trivially breakable. While 4096-bit provides more security, 2048-bit is the minimum acceptable standard. ECC provides equivalent security with smaller key sizes."
+    },
+    {
+      "id": "d3_013",
+      "question": "Which component of the Trusted Computing Base (TCB) is described as an abstract machine that mediates ALL access between subjects and objects, and must be tamper-proof and verifiable?",
+      "choices": {
+        "A": "Security kernel",
+        "B": "Reference monitor",
+        "C": "Trusted Platform Module (TPM)",
+        "D": "Access control list"
+      },
+      "answer": "B",
+      "explanation": "The reference monitor is the abstract concept: an access control mechanism that mediates ALL subject-object access and must be: non-bypassable (complete), tamper-proof (isolated), and verifiable. The security kernel is the hardware/software implementation of the reference monitor concept."
+    },
+    {
+      "id": "d3_014",
+      "question": "Which Common Criteria concept is a document specifying security requirements for a category of products (e.g., all firewalls)?",
+      "choices": {
+        "A": "Security Target (ST)",
+        "B": "Evaluation Assurance Level (EAL)",
+        "C": "Protection Profile (PP)",
+        "D": "Target of Evaluation (TOE)"
+      },
+      "answer": "C",
+      "explanation": "A Protection Profile (PP) defines security requirements for a class/category of products (e.g., all application-layer firewalls). A Security Target (ST) is a specific product's security specification. EAL is the assurance level. TOE is the specific product being evaluated."
+    },
+    {
+      "id": "d3_015",
+      "question": "A data center uses CCTV cameras throughout the facility. What type of control are these cameras?",
+      "choices": {
+        "A": "Preventive physical control",
+        "B": "Detective physical control",
+        "C": "Deterrent physical control",
+        "D": "Both B and C — detective and deterrent"
+      },
+      "answer": "D",
+      "explanation": "CCTV cameras are primarily DETECTIVE controls (they record and identify what happened after the fact) but also serve as DETERRENT controls (visible cameras discourage bad actors). They are NOT preventive — they do not physically stop an intruder. The CISSP exam specifically tests that CCTV is NOT preventive."
+    },
+    {
+      "id": "d3_016",
+      "question": "Which cipher mode of operation is considered LEAST secure because identical plaintext blocks produce identical ciphertext blocks, revealing patterns?",
+      "choices": {
+        "A": "CBC (Cipher Block Chaining)",
+        "B": "CTR (Counter Mode)",
+        "C": "ECB (Electronic Codebook)",
+        "D": "OFB (Output Feedback)"
+      },
+      "answer": "C",
+      "explanation": "ECB mode encrypts each block independently with the same key. This means identical plaintext blocks produce identical ciphertext blocks, making patterns visible in the ciphertext (the famous 'ECB penguin' image demonstrates this). ECB should never be used for encrypting meaningful data."
+    },
+    {
+      "id": "d3_017",
+      "question": "A Trusted Platform Module (TPM) is BEST described as:",
+      "choices": {
+        "A": "A software-based key management system stored in the OS",
+        "B": "A dedicated hardware chip on the motherboard that stores cryptographic keys and performs cryptographic operations",
+        "C": "An external USB device used for multifactor authentication",
+        "D": "A virtual machine providing an isolated execution environment"
+      },
+      "answer": "B",
+      "explanation": "TPM is a hardware chip (not software) soldered onto the motherboard. It securely stores cryptographic keys, performs key generation/encryption operations, and supports features like secure boot and full-disk encryption (BitLocker). Hardware-based key storage is more secure than software-only alternatives."
+    },
+    {
+      "id": "d3_018",
+      "question": "In the context of fire suppression, electrical fires (Class C) must NEVER be fought with which agent?",
+      "choices": {
+        "A": "Carbon dioxide (CO2)",
+        "B": "Halon or FM-200",
+        "C": "Dry chemical powder",
+        "D": "Water"
+      },
+      "answer": "D",
+      "explanation": "Water conducts electricity and will electrocute firefighters fighting a Class C (electrical) fire. Use CO2 or clean agent (FM-200) for electrical fires — these displace oxygen or interrupt combustion without electrical conductivity risk. Dry chemical can be used but leaves damaging residue on equipment."
+    },
+    {
+      "id": "d3_019",
+      "question": "What is steganography?",
+      "choices": {
+        "A": "A method of encrypting data using a secret key",
+        "B": "The practice of hiding data within another file or communication so its existence is concealed",
+        "C": "A technique for generating cryptographic hash values",
+        "D": "A protocol for securely exchanging encryption keys"
+      },
+      "answer": "B",
+      "explanation": "Steganography conceals the existence of a message within a carrier (an image, audio file, etc.) — it hides data in plain sight. It is NOT encryption — the message is not scrambled, it is hidden. Combining steganography with encryption provides both concealment and protection."
+    },
+    {
+      "id": "d3_020",
+      "question": "Which attack exploits the probability that two different inputs will produce the same hash output?",
+      "choices": {
+        "A": "Brute force attack",
+        "B": "Birthday attack",
+        "C": "Rainbow table attack",
+        "D": "Chosen plaintext attack"
+      },
+      "answer": "B",
+      "explanation": "The birthday attack exploits the birthday paradox — the probability of finding two inputs with the same hash output (collision) is much higher than intuition suggests. It is used to attack hash functions and is why hash outputs need to be sufficiently long (SHA-256 vs. MD5's weaker 128-bit output)."
+    },
+    {
+      "id": "d3_021",
+      "question": "Which type of hypervisor runs directly on bare metal hardware without a host operating system?",
+      "choices": {
+        "A": "Type 2 hypervisor",
+        "B": "Type 1 hypervisor",
+        "C": "Container runtime",
+        "D": "Hosted virtualization"
+      },
+      "answer": "B",
+      "explanation": "Type 1 (bare-metal) hypervisors run directly on hardware — examples: VMware ESXi, Microsoft Hyper-V, Xen. Type 2 (hosted) hypervisors run on top of a host OS — examples: VMware Workstation, VirtualBox. Type 1 is more efficient and commonly used in data centers."
+    },
+    {
+      "id": "d3_022",
+      "question": "Which of the following BEST describes the Orange Book (TCSEC) security level that provides the highest assurance?",
+      "choices": {
+        "A": "C2 (Controlled Access Protection)",
+        "B": "B3 (Security Domains)",
+        "C": "A1 (Verified Design)",
+        "D": "B1 (Labeled Security Protection)"
+      },
+      "answer": "C",
+      "explanation": "TCSEC levels from lowest to highest: D → C1 → C2 → B1 → B2 → B3 → A1. A1 (Verified Design) is the highest, requiring formal mathematical verification of the security design. B levels add mandatory access control. C levels are discretionary. D is minimal protection."
+    },
+    {
+      "id": "d3_023",
+      "question": "What makes Elliptic Curve Cryptography (ECC) particularly valuable for mobile and IoT devices?",
+      "choices": {
+        "A": "ECC is significantly faster than symmetric algorithms like AES",
+        "B": "ECC provides equivalent security to RSA with much smaller key sizes, reducing computational overhead",
+        "C": "ECC does not require key exchange, simplifying implementation",
+        "D": "ECC is a symmetric algorithm that does not require certificate infrastructure"
+      },
+      "answer": "B",
+      "explanation": "ECC provides equivalent security to RSA with significantly smaller key sizes: 256-bit ECC ≈ 3072-bit RSA in security strength. Smaller keys mean faster computations and less power consumption — critical for resource-constrained devices like mobile phones, smart cards, and IoT sensors."
+    },
+    {
+      "id": "d3_024",
+      "question": "A TOCTTOU (Time of Check to Time of Use) attack is classified as which type of vulnerability?",
+      "choices": {
+        "A": "Buffer overflow",
+        "B": "Race condition",
+        "C": "SQL injection",
+        "D": "Side-channel attack"
+      },
+      "answer": "B",
+      "explanation": "TOCTOU is a race condition vulnerability where an attacker modifies a resource in the window between when it is checked (security validation) and when it is used. For example: check if a file is safe, attacker swaps it with a malicious file, then the program uses the malicious file thinking it was validated."
+    },
+    {
+      "id": "d3_025",
+      "question": "Which of the following physical security controls is designed to prevent tailgating?",
+      "choices": {
+        "A": "Bollards",
+        "B": "Mantrap (double-door airlock)",
+        "C": "CCTV with motion detection",
+        "D": "Security guards at the perimeter"
+      },
+      "answer": "B",
+      "explanation": "A mantrap (vestibule/airlock) uses two interlocked doors — only one can open at a time — to ensure each person is individually authenticated before entering. This directly prevents tailgating (following an authorized person through a secure door). Bollards stop vehicles, CCTV detects, guards can observe but cannot guarantee prevention."
+    },
+    {
+      "id": "d3_026",
+      "question": "TEMPEST standards and Faraday cages protect against which type of attack?",
+      "choices": {
+        "A": "Social engineering attacks against data center staff",
+        "B": "Electromagnetic emanation attacks that capture data from electronic devices at a distance",
+        "C": "Physical theft of storage media from server rooms",
+        "D": "Denial-of-service attacks against network infrastructure"
+      },
+      "answer": "B",
+      "explanation": "TEMPEST (a US government standard) and Faraday cages protect against emanation attacks where an attacker captures electromagnetic emissions from monitors, keyboards, or network cables to reconstruct data without physical access to the device. This was historically used to eavesdrop on CRT monitors."
+    },
+    {
+      "id": "d3_027",
+      "question": "Which key distribution problem does Diffie-Hellman key exchange specifically solve?",
+      "choices": {
+        "A": "How to encrypt large amounts of data efficiently",
+        "B": "How to securely establish a shared secret key over an insecure channel",
+        "C": "How to create unforgeable digital signatures",
+        "D": "How to generate cryptographically strong random numbers"
+      },
+      "answer": "B",
+      "explanation": "Diffie-Hellman allows two parties to establish a shared secret key over a public (insecure) channel without ever transmitting the secret itself. It solves the key distribution problem for symmetric encryption. DH does not encrypt data — it only enables secure key agreement."
+    },
+    {
+      "id": "d3_028",
+      "question": "An organization implements a Faraday cage around its server room. Which threat does this PRIMARILY mitigate?",
+      "choices": {
+        "A": "Unauthorized physical access by intruders",
+        "B": "Fire damage to servers",
+        "C": "Electromagnetic interference (EMI) and electromagnetic pulse (EMP) attacks",
+        "D": "Power surges and electrical outages"
+      },
+      "answer": "C",
+      "explanation": "A Faraday cage is a metal enclosure that blocks electromagnetic fields. It protects against EMI (electromagnetic interference from external sources), EMP (electromagnetic pulses from weapons or solar events), and prevents emanation attacks. It does not protect against physical access, fire, or power issues."
+    },
+    {
+      "id": "d3_029",
+      "question": "In the Clark-Wilson integrity model, what is the role of a Transformation Procedure (TP)?",
+      "choices": {
+        "A": "It verifies that Constrained Data Items are in a valid state",
+        "B": "It is the only authorized method to modify Constrained Data Items (CDI)",
+        "C": "It converts Unconstrained Data Items into Constrained Data Items",
+        "D": "It logs all access to protected data objects"
+      },
+      "answer": "B",
+      "explanation": "In Clark-Wilson: CDI (Constrained Data Items) = protected data. IVP (Integrity Verification Procedures) = verify CDI validity. TP (Transformation Procedures) = the ONLY authorized way to modify CDIs, ensuring all modifications are well-formed. UDI = unconstrained (untrusted) input."
+    },
+    {
+      "id": "d3_030",
+      "question": "A Hardware Security Module (HSM) provides which security benefit that a software-based key management system cannot?",
+      "choices": {
+        "A": "Faster encryption speeds for bulk data encryption",
+        "B": "Tamper-resistant physical protection for cryptographic keys",
+        "C": "Support for a wider range of encryption algorithms",
+        "D": "Centralized management of user access policies"
+      },
+      "answer": "B",
+      "explanation": "An HSM is a tamper-resistant hardware device that protects cryptographic keys from extraction. If someone attempts to physically tamper with an HSM, it destroys the keys to prevent compromise. Software-only key management cannot provide this physical protection — keys stored in software can be copied."
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "domain": 7,
+  "name": "Security Operations",
+  "questions": [
+    {
+      "id": "d7_001",
+      "question": "During incident response, an analyst discovers active malware spreading through the network. What should be the IMMEDIATE next step?",
+      "choices": {
+        "A": "Eradicate the malware by running antivirus on all affected systems",
+        "B": "Contain the infection by isolating affected systems to prevent further spread",
+        "C": "Begin forensic imaging of all affected systems",
+        "D": "Report the incident to executive management and await instructions"
+      },
+      "answer": "B",
+      "explanation": "Containment comes before eradication in incident response. Stop the bleeding first — isolate affected systems to prevent the malware from spreading to additional systems. Attempting eradication before containment allows the attacker to maintain access and spread further. Forensics happens after containment. Management is notified in parallel, not before acting."
+    },
+    {
+      "id": "d7_002",
+      "question": "What is the correct order of evidence collection in digital forensics based on volatility?",
+      "choices": {
+        "A": "Hard drive → RAM → CPU registers → Network connections",
+        "B": "CPU registers/cache → RAM → Network connections → Disk → Remote logs",
+        "C": "RAM → CPU registers → Disk → Network connections → Backups",
+        "D": "Network connections → RAM → Disk → Backups → Removable media"
+      },
+      "answer": "B",
+      "explanation": "Collect most volatile data first: (1) CPU registers/cache — lost immediately on power off, (2) RAM — lost on shutdown, (3) Swap/page file, (4) Network connections — change rapidly, (5) Running processes, (6) Disk storage, (7) Remote logs, (8) Backups/archives. This is the Order of Volatility from NIST SP 800-86."
+    },
+    {
+      "id": "d7_003",
+      "question": "Which type of DR site is fully operational with real-time data replication, allowing an organization to fail over in hours?",
+      "choices": {
+        "A": "Cold site",
+        "B": "Warm site",
+        "C": "Hot site",
+        "D": "Reciprocal agreement site"
+      },
+      "answer": "C",
+      "explanation": "Hot site: fully operational duplicate of the primary site with real-time data synchronization; failover in hours; most expensive. Warm site: hardware present but data must be restored from backup; days to recover. Cold site: space only, hardware must be procured; weeks to recover; cheapest. Hot sites guarantee the lowest RTO."
+    },
+    {
+      "id": "d7_004",
+      "question": "What is the purpose of maintaining chain of custody in a digital forensics investigation?",
+      "choices": {
+        "A": "To document the technical tools used for forensic analysis",
+        "B": "To ensure evidence is admissible in court by documenting every person who handled the evidence",
+        "C": "To create a timeline of when the attack occurred",
+        "D": "To preserve the confidentiality of the investigation from suspects"
+      },
+      "answer": "B",
+      "explanation": "Chain of custody is a documented chronological record of everyone who had custody of evidence, what was done to it, and when. An unbroken chain of custody is essential for evidence admissibility in legal proceedings. A broken chain raises questions about evidence integrity and can lead to inadmissibility."
+    },
+    {
+      "id": "d7_005",
+      "question": "Why should investigators NEVER work on the original evidence media in a forensic investigation?",
+      "choices": {
+        "A": "Original media may contain viruses that could infect the analyst's workstation",
+        "B": "Working on original media can alter or destroy evidence, violating chain of custody and admissibility",
+        "C": "Original media is typically too large to analyze directly",
+        "D": "It is legally required to return original media to the owner immediately"
+      },
+      "answer": "B",
+      "explanation": "Working on original evidence can modify timestamps, metadata, and file content — even by simply reading the drive. Instead, create a forensic image (bit-for-bit copy), verify with hash comparison, and analyze only the copy. Write blockers prevent accidental writes to the original during imaging."
+    },
+    {
+      "id": "d7_006",
+      "question": "A backup strategy that copies only data that has changed since the LAST FULL backup is called a:",
+      "choices": {
+        "A": "Incremental backup",
+        "B": "Differential backup",
+        "C": "Snapshot backup",
+        "D": "Mirror backup"
+      },
+      "answer": "B",
+      "explanation": "Differential backup: copies all changes since the last FULL backup. Grows in size over time but restores with full + 1 differential. Incremental backup: copies changes since the last ANY backup (full OR incremental). Restores require full + ALL incrementals. Differential is faster to restore; incremental is faster to back up."
+    },
+    {
+      "id": "d7_007",
+      "question": "During a BCP test, staff discuss a disaster scenario in a conference room, reviewing procedures and decisions without activating any actual systems. This is a:",
+      "choices": {
+        "A": "Parallel test",
+        "B": "Full interruption test",
+        "C": "Tabletop exercise",
+        "D": "Structured walkthrough"
+      },
+      "answer": "C",
+      "explanation": "A tabletop exercise has key personnel discuss roles and responses to a disaster scenario in a facilitated meeting — no actual systems are tested. It identifies gaps in plans and builds team coordination at low cost/disruption. Structured walkthrough is similar but more detailed. Parallel test runs the alternate site alongside primary. Full interruption actually fails over."
+    },
+    {
+      "id": "d7_008",
+      "question": "Which of the following is the MOST disruptive type of BCP/DRP test?",
+      "choices": {
+        "A": "Tabletop exercise",
+        "B": "Parallel test",
+        "C": "Structured walkthrough",
+        "D": "Full interruption test"
+      },
+      "answer": "D",
+      "explanation": "A full interruption test is the most disruptive — it involves actually failing over to the alternate site AND shutting down primary operations. It is the most realistic test but creates real business disruption. The testing progression from least to most disruptive: Checklist → Structured Walkthrough → Tabletop → Parallel → Full Interruption."
+    },
+    {
+      "id": "d7_009",
+      "question": "Modified log files discovered during an investigation MOST likely indicate:",
+      "choices": {
+        "A": "Log rotation scripts have been improperly configured",
+        "B": "Time synchronization issues across systems",
+        "C": "An attacker has attempted to cover their tracks by altering audit trails",
+        "D": "The logging system ran out of disk space and overwrote old entries"
+      },
+      "answer": "C",
+      "explanation": "Modified (altered, deleted, or tampered) log files are a strong indicator of an intrusion or insider threat — attackers commonly attempt to cover their tracks by modifying or deleting logs. Centralized logging to a separate SIEM system and write-once log storage (WORM) make log tampering detectable and harder to accomplish."
+    },
+    {
+      "id": "d7_010",
+      "question": "What is the PRIMARY purpose of a SIEM (Security Information and Event Management) system?",
+      "choices": {
+        "A": "To replace IDS/IPS systems with a unified platform",
+        "B": "To aggregate and correlate log data from multiple sources for centralized threat detection and investigation",
+        "C": "To provide endpoint detection and response capabilities",
+        "D": "To automate vulnerability remediation across all systems"
+      },
+      "answer": "B",
+      "explanation": "A SIEM collects and normalizes log data from multiple sources (firewalls, servers, applications, endpoints), correlates events across sources to detect complex attack patterns, generates alerts, and provides a centralized platform for investigation and forensics. It does not replace IDS/IPS — it consumes their output."
+    },
+    {
+      "id": "d7_011",
+      "question": "The process of formally documenting and tracking changes to IT systems through a review and approval process is called:",
+      "choices": {
+        "A": "Patch management",
+        "B": "Configuration management",
+        "C": "Change management",
+        "D": "Incident management"
+      },
+      "answer": "C",
+      "explanation": "Change management is the formal process for requesting, reviewing, approving, implementing, and documenting changes to IT systems. It prevents unauthorized changes, reduces risk of outages from uncontrolled changes, and maintains accountability. Configuration management establishes and maintains approved baselines. Patch management is a subset of change management."
+    },
+    {
+      "id": "d7_012",
+      "question": "Which malware type self-replicates across networks and does NOT require a host file or user action to spread?",
+      "choices": {
+        "A": "Virus",
+        "B": "Trojan",
+        "C": "Worm",
+        "D": "Spyware"
+      },
+      "answer": "C",
+      "explanation": "Worms self-replicate and spread autonomously across networks, exploiting vulnerabilities to infect new hosts without any user action. Viruses require a host file and user action (e.g., running an infected program) to spread. Trojans appear legitimate but hide malicious functionality. Spyware silently gathers information."
+    },
+    {
+      "id": "d7_013",
+      "question": "Why is Network Time Protocol (NTP) synchronization critical for security operations?",
+      "choices": {
+        "A": "NTP encrypts all log traffic in transit to prevent tampering",
+        "B": "Consistent timestamps across systems allow accurate log correlation and forensic timelines",
+        "C": "NTP prevents attackers from replaying authentication tokens",
+        "D": "NTP ensures backup jobs complete within the scheduled maintenance windows"
+      },
+      "answer": "B",
+      "explanation": "Accurate, consistent timestamps across all systems are essential for correlating events during incident investigation. If systems have different times, it's impossible to reconstruct the sequence of an attack accurately. Inconsistent timestamps are also a red flag — they may indicate log tampering. NTP synchronizes all systems to a trusted time source."
+    },
+    {
+      "id": "d7_014",
+      "question": "An employee reports their laptop was stolen. From a security operations perspective, what is the FIRST action?",
+      "choices": {
+        "A": "Purchase a replacement laptop immediately",
+        "B": "Notify law enforcement and file a police report",
+        "C": "Revoke all access credentials and certificates associated with the device and the user's session",
+        "D": "Perform a remote wipe of the device"
+      },
+      "answer": "C",
+      "explanation": "The immediate priority is preventing unauthorized access using the stolen device. Revoke access credentials, VPN certificates, session tokens, and account access. A remote wipe is also appropriate if MDM is deployed. Law enforcement notification and replacement come after securing the environment. This follows the 'contain first' principle."
+    },
+    {
+      "id": "d7_015",
+      "question": "Which of the following is the BEST description of the 'lessons learned' phase of incident response?",
+      "choices": {
+        "A": "The phase where affected systems are restored to normal operation",
+        "B": "A post-incident review to identify what happened, what worked, what didn't, and how to improve",
+        "C": "The phase where evidence is collected and preserved for legal proceedings",
+        "D": "A training exercise conducted before an incident to prepare the team"
+      },
+      "answer": "B",
+      "explanation": "The Post-Incident Activity / Lessons Learned phase (the final phase of NIST IR) involves a structured review of the incident: What happened? What was the timeline? What worked? What failed? What needs to improve? This feedback loop improves future incident response and security controls. It is mandatory — not optional — after every significant incident."
+    },
+    {
+      "id": "d7_016",
+      "question": "A rootkit is MOST dangerous because it:",
+      "choices": {
+        "A": "Encrypts the victim's files and demands ransom",
+        "B": "Operates at kernel/OS level to hide itself and other malware from detection tools",
+        "C": "Self-replicates and spreads to all systems on the network",
+        "D": "Captures all keystrokes and transmits them to the attacker"
+      },
+      "answer": "B",
+      "explanation": "Rootkits are particularly dangerous because they operate at the kernel or boot sector level, allowing them to modify the OS itself to hide processes, files, and network connections from detection tools running on the same system. Standard antivirus running within the infected OS may not detect rootkits — bootable forensic media is required."
+    },
+    {
+      "id": "d7_017",
+      "question": "What is the correct ORDER of the NIST incident response lifecycle phases?",
+      "choices": {
+        "A": "Detection → Preparation → Containment → Recovery → Eradication → Lessons Learned",
+        "B": "Preparation → Detection and Analysis → Containment, Eradication, and Recovery → Post-Incident Activity",
+        "C": "Identification → Containment → Eradication → Recovery → Preparation → Lessons Learned",
+        "D": "Preparation → Identification → Containment → Recovery → Eradication → Lessons Learned"
+      },
+      "answer": "B",
+      "explanation": "NIST SP 800-61 defines four phases: (1) Preparation, (2) Detection and Analysis, (3) Containment, Eradication, and Recovery, (4) Post-Incident Activity (Lessons Learned). Note that NIST groups Containment, Eradication, and Recovery together as Phase 3. The SANS/PICERL model separates them as individual phases."
+    },
+    {
+      "id": "d7_018",
+      "question": "Which backup strategy requires the MOST time to restore data but the LEAST storage space?",
+      "choices": {
+        "A": "Full backup",
+        "B": "Differential backup",
+        "C": "Incremental backup",
+        "D": "Mirror backup"
+      },
+      "answer": "C",
+      "explanation": "Incremental backup requires the most restoration effort — you need the full backup plus EVERY incremental backup since the last full. However, each incremental backup only captures changes since the LAST backup (not since the last full), so storage usage is minimized. Trade-off: minimal storage vs. complex restoration."
+    },
+    {
+      "id": "d7_019",
+      "question": "Which physical destruction method provides the HIGHEST assurance that data on magnetic media cannot be recovered?",
+      "choices": {
+        "A": "Overwriting all sectors three times with random data",
+        "B": "Degaussing followed by physical shredding or incineration",
+        "C": "Formatting the drive using the operating system format utility",
+        "D": "Encrypting the drive and then deleting the encryption key"
+      },
+      "answer": "B",
+      "explanation": "Degaussing destroys the magnetic domains on the media, and physical destruction (shredding/incineration) eliminates any possibility of recovery. This combination provides the highest assurance for magnetic media disposal. For SSDs/flash media, cryptographic erasure or physical destruction are the appropriate methods (degaussing is ineffective for SSDs)."
+    },
+    {
+      "id": "d7_020",
+      "question": "During an investigation, a forensic analyst creates a hash (SHA-256) of a captured disk image. What is the purpose of this action?",
+      "choices": {
+        "A": "To encrypt the disk image to prevent unauthorized access",
+        "B": "To verify the integrity of the evidence by confirming the image is an exact copy of the original",
+        "C": "To compress the disk image for more efficient storage",
+        "D": "To identify malware signatures on the disk image"
+      },
+      "answer": "B",
+      "explanation": "Hashing the forensic image (and the original media) provides integrity verification — if both hashes match, the image is a bit-perfect copy. If the hash is recalculated later and still matches, the image has not been modified. Any change to the image produces a completely different hash, detecting tampering."
+    },
+    {
+      "id": "d7_021",
+      "question": "A Trojan horse malware attack is MOST dependent on which factor for success?",
+      "choices": {
+        "A": "Exploitation of an unpatched vulnerability in the target OS",
+        "B": "The victim executing the malicious payload believing it to be a legitimate program",
+        "C": "Network access to the victim's internal network",
+        "D": "Administrator privileges on the target system"
+      },
+      "answer": "B",
+      "explanation": "Trojans masquerade as legitimate software (games, utilities, documents). Their success depends on the victim believing the file is harmless and executing it. Unlike worms, Trojans don't self-propagate — they require user action. Security awareness training about downloading untrusted software is the primary defense."
+    },
+    {
+      "id": "d7_022",
+      "question": "What is the Recovery Point Objective (RPO) MOST directly used to determine?",
+      "choices": {
+        "A": "How quickly systems must be restored after an outage",
+        "B": "The frequency of backups required to meet acceptable data loss tolerances",
+        "C": "The maximum duration of a business-impacting outage",
+        "D": "The type of disaster recovery site needed"
+      },
+      "answer": "B",
+      "explanation": "RPO defines the maximum acceptable data loss (e.g., 4 hours of transactions). This directly determines backup frequency — to achieve a 4-hour RPO, you must back up at least every 4 hours. A 0 RPO (no data loss) requires real-time replication. RPO drives backup technology and frequency decisions."
+    },
+    {
+      "id": "d7_023",
+      "question": "When should a business continuity plan be UPDATED?",
+      "choices": {
+        "A": "Only after an actual disaster has occurred",
+        "B": "Every 5 years during major IT infrastructure refreshes",
+        "C": "At least annually and after any significant organizational change, test, or incident",
+        "D": "Only when senior management requests a review"
+      },
+      "answer": "C",
+      "explanation": "BCP/DRP must be living documents updated regularly — at minimum annually and after: significant organizational changes (mergers, new systems, personnel changes), incidents that expose plan gaps, test findings, and technology changes. A plan that hasn't been updated becomes unreliable because it no longer reflects reality."
+    },
+    {
+      "id": "d7_024",
+      "question": "Which log type records actions that users perform on systems, including what data was accessed and what changes were made?",
+      "choices": {
+        "A": "System log",
+        "B": "Application log",
+        "C": "Audit log",
+        "D": "Network log"
+      },
+      "answer": "C",
+      "explanation": "Audit logs record user activities and security-relevant events — who accessed what, what commands were run, what data was changed, failed login attempts, privilege use. They are the foundation for accountability in IAAA. Audit logs must be protected from modification (ideally via centralized SIEM with write-once storage)."
+    },
+    {
+      "id": "d7_025",
+      "question": "A company's primary data center experiences a catastrophic failure. The alternate site has all hardware configured and connected but requires 48 hours to restore data from offsite backups. This describes which type of recovery site?",
+      "choices": {
+        "A": "Hot site",
+        "B": "Warm site",
+        "C": "Cold site",
+        "D": "Mirror site"
+      },
+      "answer": "B",
+      "explanation": "A warm site has all hardware installed and network connections ready but requires data restoration from backups before going live (typically hours to days). Hot sites have real-time data replication and can go live in hours without data restoration. Cold sites have no equipment — hours/days just to get hardware in place."
+    },
+    {
+      "id": "d7_026",
+      "question": "Locard's Exchange Principle in digital forensics states:",
+      "choices": {
+        "A": "Evidence must be collected in order of volatility",
+        "B": "Every contact leaves a trace — attackers leave digital evidence, and investigators must not contaminate the scene",
+        "C": "Chain of custody must be maintained from collection to presentation in court",
+        "D": "Only bit-for-bit copies of evidence may be used in analysis"
+      },
+      "answer": "B",
+      "explanation": "Locard's Exchange Principle: 'every contact leaves a trace' — applied to digital forensics, attackers always leave evidence (logs, malware artifacts, network connections), and investigators must take care not to contaminate the evidence scene (work only on forensic copies, use write blockers, document every action)."
+    },
+    {
+      "id": "d7_027",
+      "question": "Which incident response activity occurs BEFORE detection and analysis?",
+      "choices": {
+        "A": "Containment",
+        "B": "Eradication",
+        "C": "Preparation",
+        "D": "Lessons learned"
+      },
+      "answer": "C",
+      "explanation": "Preparation is the first phase of incident response — it occurs before any incident. Preparation includes: developing IR policies and plans, assembling and training the IR team, acquiring tools and establishing communication channels, and creating playbooks. Without preparation, organizations react chaotically when incidents occur."
+    },
+    {
+      "id": "d7_028",
+      "question": "Ransomware has encrypted all files on a file server. Following incident response best practices, what action should be taken AFTER containment to restore operations MOST quickly?",
+      "choices": {
+        "A": "Attempt to decrypt files using free decryption tools",
+        "B": "Pay the ransom immediately to restore business operations",
+        "C": "Eradicate the ransomware, wipe affected systems, and restore from clean, verified backups",
+        "D": "Reformat only the encrypted drives and reinstall the OS"
+      },
+      "answer": "C",
+      "explanation": "After containing ransomware (isolating affected systems), eradicate the infection (wipe and rebuild affected systems), then restore from known-good, clean backups taken before the infection. This is the fastest reliable recovery method when clean backups exist. Paying ransom is unreliable (no guarantee of decryption) and funds criminal activity."
+    },
+    {
+      "id": "d7_029",
+      "question": "What does NetFlow data provide that traditional firewall logs typically do not?",
+      "choices": {
+        "A": "Full packet content including payload data",
+        "B": "Traffic flow statistics: source/destination IP, ports, bytes transferred, duration, without full content",
+        "C": "Application-level protocol analysis and anomaly detection",
+        "D": "User identity associated with each network connection"
+      },
+      "answer": "B",
+      "explanation": "NetFlow captures traffic metadata — source/destination IP and ports, protocol, packet count, byte count, flow duration, direction. It provides traffic visibility for anomaly detection, capacity planning, and forensics without capturing full payload content. Useful for identifying large data transfers, unusual connections, and traffic pattern anomalies."
+    },
+    {
+      "id": "d7_030",
+      "question": "An organization has implemented a change management process requiring CAB approval. An administrator makes an emergency change outside this process to fix a critical production outage. What should happen NEXT?",
+      "choices": {
+        "A": "The administrator should be immediately terminated for policy violation",
+        "B": "The change should be documented and reviewed through the emergency change process as soon as possible",
+        "C": "Nothing — emergency changes are exempt from all change management requirements",
+        "D": "Reverse the change immediately since it was not approved"
+      },
+      "answer": "B",
+      "explanation": "Most change management frameworks (ITIL) include an emergency change process for critical situations. Even when a change must be made immediately (outside normal approval), it must be documented and formally reviewed as soon as possible after the fact. This maintains accountability, allows risk assessment, and ensures proper testing occurs retroactively."
+    }
+  ]
+}

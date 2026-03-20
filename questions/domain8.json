@@ -1,0 +1,366 @@
+{
+  "domain": 8,
+  "name": "Software Development Security",
+  "questions": [
+    {
+      "id": "d8_001",
+      "question": "At which phase of the SDLC is it CHEAPEST and MOST effective to identify and fix security vulnerabilities?",
+      "choices": {
+        "A": "Testing phase",
+        "B": "Deployment phase",
+        "C": "Requirements and design phase",
+        "D": "Maintenance phase"
+      },
+      "answer": "C",
+      "explanation": "The 'shift-left' principle: the earlier a vulnerability is found in the SDLC, the cheaper it is to fix. A design flaw found in requirements costs 1x; in development 10x; in testing 100x; in production 1000x. Security requirements defined at the start prevent architectural flaws that are expensive to retrofit."
+    },
+    {
+      "id": "d8_002",
+      "question": "What is the MOST effective defense against SQL injection attacks?",
+      "choices": {
+        "A": "Using a Web Application Firewall (WAF) to block malicious requests",
+        "B": "Implementing parameterized queries (prepared statements) in application code",
+        "C": "Filtering user input to remove SQL special characters",
+        "D": "Running the database with minimal privileges"
+      },
+      "answer": "B",
+      "explanation": "Parameterized queries separate SQL code from user data — user input is treated as data, never as executable SQL code. This fundamentally prevents SQL injection regardless of what the user inputs. WAFs are compensating controls that can be bypassed. Input filtering (blacklisting) is incomplete. Least privilege limits damage but doesn't prevent the injection."
+    },
+    {
+      "id": "d8_003",
+      "question": "A developer stores an AWS access key directly in the source code committed to a public GitHub repository. Which vulnerability category does this MOST represent?",
+      "choices": {
+        "A": "SQL Injection",
+        "B": "Security Misconfiguration",
+        "C": "Cryptographic Failures",
+        "D": "Insecure Design"
+      },
+      "answer": "C",
+      "explanation": "Hardcoded credentials/secrets in source code fall under Cryptographic Failures (OWASP #2) — sensitive data (API keys, passwords, credentials) are exposed without protection. SAST tools specifically look for hardcoded secrets in source code. Secrets should be stored in environment variables or secrets management systems, never in code."
+    },
+    {
+      "id": "d8_004",
+      "question": "Cross-Site Scripting (XSS) attacks inject malicious scripts that execute in a victim's browser. What is the MOST effective technical defense?",
+      "choices": {
+        "A": "Using HTTPS for all pages",
+        "B": "Input validation and output encoding combined with a Content Security Policy (CSP)",
+        "C": "Implementing strong session management",
+        "D": "Requiring users to authenticate before accessing any page"
+      },
+      "answer": "B",
+      "explanation": "XSS prevention requires: (1) input validation to reject unexpected content, (2) output encoding to treat user data as data not executable code, and (3) Content Security Policy (CSP) headers to prevent browsers from executing injected scripts. HTTPS protects data in transit but doesn't prevent XSS. Authentication doesn't prevent stored XSS."
+    },
+    {
+      "id": "d8_005",
+      "question": "A buffer overflow vulnerability allows an attacker to overwrite adjacent memory and potentially execute arbitrary code. What BEST prevents this at the development level?",
+      "choices": {
+        "A": "Installing a host-based intrusion prevention system",
+        "B": "Bounds checking, input validation, and use of memory-safe functions or languages",
+        "C": "Applying the latest OS security patches",
+        "D": "Implementing network segmentation"
+      },
+      "answer": "B",
+      "explanation": "Buffer overflows occur when applications write past the end of allocated buffers. Prevention requires: input validation (check length before use), bounds checking (verify buffer size), and using safe functions/languages (C# and Java prevent overflows; avoid strcpy() in C, use strncpy). OS-level protections (ASLR, DEP) are additional layers, not replacements."
+    },
+    {
+      "id": "d8_006",
+      "question": "DevSecOps integrates security into the software development process. What does this PRIMARILY mean for the CI/CD pipeline?",
+      "choices": {
+        "A": "Security team reviews and approves all code merges before deployment",
+        "B": "Automated security testing (SAST, DAST, SCA) gates are embedded in the CI/CD pipeline",
+        "C": "Developers are responsible for all security testing without security team involvement",
+        "D": "The CI/CD pipeline is secured against unauthorized access only"
+      },
+      "answer": "B",
+      "explanation": "DevSecOps embeds automated security testing throughout the CI/CD pipeline: SAST scans on every commit, SCA checks dependencies, DAST in staging, secrets scanning, container scanning. Security becomes automated 'as code' rather than a gate at the end. This enables fast delivery without sacrificing security."
+    },
+    {
+      "id": "d8_007",
+      "question": "What is Cross-Site Request Forgery (CSRF) and what is the PRIMARY defense?",
+      "choices": {
+        "A": "An attacker injects malicious scripts into a web page; defense is output encoding",
+        "B": "An attacker tricks an authenticated user into unknowingly submitting a malicious request; defense is anti-CSRF tokens",
+        "C": "An attacker intercepts communication between client and server; defense is HTTPS",
+        "D": "An attacker bypasses authentication by replaying valid session tokens; defense is short session timeouts"
+      },
+      "answer": "B",
+      "explanation": "CSRF exploits the trust a web application has in the user's browser — an attacker causes an authenticated user to unknowingly submit a request (e.g., bank transfer) by embedding it in a malicious page. Defense: anti-CSRF tokens (unpredictable values tied to the user's session that must be included in state-changing requests)."
+    },
+    {
+      "id": "d8_008",
+      "question": "SAST (Static Application Security Testing) is characterized by which capability?",
+      "choices": {
+        "A": "Testing the application under real load conditions",
+        "B": "Analyzing source code or binaries without executing the application",
+        "C": "Monitoring application behavior in production for anomalies",
+        "D": "Testing API endpoints for unauthorized access from external callers"
+      },
+      "answer": "B",
+      "explanation": "SAST ('static' = code at rest) analyzes source code, bytecode, or compiled binaries without running the application. It finds vulnerabilities in code logic, insecure function usage, injection patterns, and hardcoded secrets early in development. It cannot find runtime configuration issues, authentication logic at runtime, or environment-specific vulnerabilities."
+    },
+    {
+      "id": "d8_009",
+      "question": "Which OWASP Top 10 category (2021) involves users being able to access resources or perform actions they should not have access to?",
+      "choices": {
+        "A": "Cryptographic Failures",
+        "B": "Injection",
+        "C": "Broken Access Control",
+        "D": "Security Misconfiguration"
+      },
+      "answer": "C",
+      "explanation": "Broken Access Control (#1 in OWASP Top 10 2021) covers failures in enforcing what authenticated users are allowed to do — accessing other users' data (IDOR), accessing admin functions, privilege escalation. It moved to #1 in 2021 because it was the most prevalent category found in real-world applications."
+    },
+    {
+      "id": "d8_010",
+      "question": "A logic bomb is MOST accurately described as:",
+      "choices": {
+        "A": "Malware that spreads autonomously across networks",
+        "B": "Malicious code that executes when a specific predefined condition or event is triggered",
+        "C": "A backdoor that allows persistent remote access",
+        "D": "Ransomware that encrypts files until a ransom is paid"
+      },
+      "answer": "B",
+      "explanation": "A logic bomb is code that lies dormant until a trigger condition is met (a date, a user login, deletion of a specific account). Often planted by disgruntled insiders. Example: 'delete all files if my name is removed from payroll.' Detection requires code review — standard AV often doesn't detect logic bombs."
+    },
+    {
+      "id": "d8_011",
+      "question": "What is a Software Bill of Materials (SBOM) and why is it important for security?",
+      "choices": {
+        "A": "A legal document listing software licenses used in an application",
+        "B": "A complete inventory of all software components, libraries, and dependencies enabling rapid vulnerability impact assessment",
+        "C": "A document listing the development team members and their responsibilities",
+        "D": "A specification of software security requirements approved by management"
+      },
+      "answer": "B",
+      "explanation": "An SBOM is a machine-readable inventory of all software components in an application. When a library vulnerability is disclosed (e.g., Log4Shell), organizations with SBOMs can immediately identify which applications are affected. Without an SBOM, teams must manually audit all applications. US Executive Order 14028 requires SBOMs for federal software."
+    },
+    {
+      "id": "d8_012",
+      "question": "Directory traversal attacks exploit which application vulnerability?",
+      "choices": {
+        "A": "Insufficient authentication on administrative interfaces",
+        "B": "Improper input validation that allows file path manipulation to access files outside the web root",
+        "C": "Weak encryption of stored passwords",
+        "D": "Missing CSRF tokens on state-changing operations"
+      },
+      "answer": "B",
+      "explanation": "Directory traversal (path traversal) attacks use sequences like `../../` in user-supplied input to navigate outside the intended directory and access files anywhere on the server (e.g., `/etc/passwd`). Prevention: input validation, canonicalize paths and verify they're within the allowed directory, run with least privilege."
+    },
+    {
+      "id": "d8_013",
+      "question": "In the Agile development methodology, how should security best be integrated?",
+      "choices": {
+        "A": "Conduct a security review gate at the end of each sprint before merging",
+        "B": "Integrate security as a story/requirement in each sprint through threat modeling, security user stories, and automated testing in the CI pipeline",
+        "C": "Assign a dedicated security developer to review all code written by the team",
+        "D": "Conduct a comprehensive security audit at the end of each major release"
+      },
+      "answer": "B",
+      "explanation": "In Agile/DevSecOps, security is a shared responsibility integrated throughout — security user stories in the backlog, threat modeling during design, automated security tests in the CI pipeline, security acceptance criteria for each story. End-of-sprint gates or release-time audits slow delivery and miss issues until too late."
+    },
+    {
+      "id": "d8_014",
+      "question": "What BEST describes a backdoor in software?",
+      "choices": {
+        "A": "An unintended vulnerability in authentication code",
+        "B": "An intentionally inserted unauthorized access mechanism that bypasses normal authentication",
+        "C": "A legitimate administrative interface for emergency access",
+        "D": "A debugging feature left enabled in production by accident"
+      },
+      "answer": "B",
+      "explanation": "A backdoor is an intentionally hidden mechanism allowing unauthorized access, bypassing normal security controls. Often planted by malicious developers or attackers who have compromised the development process. Unlike vulnerabilities (unintentional), backdoors are deliberately placed. Detection requires thorough code review and supply chain security practices."
+    },
+    {
+      "id": "d8_015",
+      "question": "Which Waterfall SDLC weakness makes it PARTICULARLY problematic from a security perspective?",
+      "choices": {
+        "A": "Requirements are defined too broadly",
+        "B": "Security testing occurs only late in the lifecycle, when vulnerabilities are expensive to fix",
+        "C": "Developers change code too frequently",
+        "D": "The methodology doesn't support documentation"
+      },
+      "answer": "B",
+      "explanation": "Waterfall's sequential, phase-gated approach means security testing happens at the end (testing phase) after development is complete. Finding a fundamental security design flaw at this stage is extremely expensive to fix. Agile and DevSecOps address this by continuously integrating security throughout all phases ('shift left')."
+    },
+    {
+      "id": "d8_016",
+      "question": "IAST (Interactive Application Security Testing) differs from SAST and DAST because it:",
+      "choices": {
+        "A": "Only analyzes source code in the repository",
+        "B": "Operates from inside a running application via instrumentation, combining static and dynamic insights",
+        "C": "Focuses exclusively on third-party library vulnerabilities",
+        "D": "Requires the application to be shut down during testing"
+      },
+      "answer": "B",
+      "explanation": "IAST combines elements of both SAST and DAST — sensors/agents are instrumented inside the running application, observing code execution paths and data flows during actual use (functional testing, pen testing). This provides more accurate results with fewer false positives than either SAST or DAST alone."
+    },
+    {
+      "id": "d8_017",
+      "question": "Fuzzing is MOST effective at finding which category of vulnerabilities?",
+      "choices": {
+        "A": "Business logic flaws in multi-step workflows",
+        "B": "Memory corruption bugs, input validation failures, and crashes from unexpected inputs",
+        "C": "Insecure direct object references (IDOR) between user accounts",
+        "D": "Hardcoded credentials and API keys in source code"
+      },
+      "answer": "B",
+      "explanation": "Fuzzing generates large volumes of malformed, unexpected, or random inputs and monitors for application crashes, memory errors, or unexpected behavior. It excels at finding memory corruption (buffer overflows, use-after-free), input validation failures, and parsing bugs — the types of bugs that lead to zero-day exploits. It is less effective for logic flaws."
+    },
+    {
+      "id": "d8_018",
+      "question": "Database inference refers to which attack?",
+      "choices": {
+        "A": "Using SQL injection to bypass authentication controls",
+        "B": "Deducing sensitive information by combining multiple non-sensitive query results",
+        "C": "Extracting an entire database through excessive SQL queries",
+        "D": "Modifying database integrity constraints to allow unauthorized data insertion"
+      },
+      "answer": "B",
+      "explanation": "Database inference occurs when an attacker deduces sensitive information from individually non-sensitive query results. Example: a query returning average salaries by department combined with another returning the count per department can reveal individual salaries in a small group. Polyinstantiation and query result aggregation limits help prevent inference attacks."
+    },
+    {
+      "id": "d8_019",
+      "question": "Which of the following security headers prevents a web browser from loading a page within a frame on another site (clickjacking defense)?",
+      "choices": {
+        "A": "Strict-Transport-Security (HSTS)",
+        "B": "X-Content-Type-Options",
+        "C": "X-Frame-Options",
+        "D": "Content-Security-Policy: default-src 'self'"
+      },
+      "answer": "C",
+      "explanation": "X-Frame-Options (or its modern equivalent: Content-Security-Policy frame-ancestors directive) prevents the page from being embedded in an iframe on another site. This defeats clickjacking attacks where an attacker overlays a transparent iframe on a legitimate page to trick users into clicking malicious elements."
+    },
+    {
+      "id": "d8_020",
+      "question": "A Web Application Firewall (WAF) is BEST described as which type of security control?",
+      "choices": {
+        "A": "A preventive control that fixes underlying application vulnerabilities",
+        "B": "A compensating control that filters malicious traffic at the application layer",
+        "C": "A detective control that identifies vulnerabilities in source code",
+        "D": "A recovery control that restores applications after an attack"
+      },
+      "answer": "B",
+      "explanation": "A WAF is a COMPENSATING control — it does not fix the underlying vulnerability; it filters malicious requests before they reach the vulnerable application. It is an additional defense layer. A WAF is not a substitute for secure coding. If the WAF is bypassed or misconfigured, the underlying vulnerability remains."
+    },
+    {
+      "id": "d8_021",
+      "question": "In the context of secure software design, 'fail secure' means:",
+      "choices": {
+        "A": "The application automatically saves data when it crashes",
+        "B": "When the application fails, it defaults to a secure state (denies access) rather than an open state",
+        "C": "Failures are logged automatically for security review",
+        "D": "The application uses redundant components to prevent failure"
+      },
+      "answer": "B",
+      "explanation": "Fail secure (fail closed) means when an error or failure occurs, the system denies access rather than granting it. Example: if an authentication system fails, it should deny all access, not grant everyone access. Fail safe means allow safe exit for life safety (fire doors open on power failure). Both apply in different contexts."
+    },
+    {
+      "id": "d8_022",
+      "question": "Supply chain attacks in software development target which vulnerability?",
+      "choices": {
+        "A": "SQL injection vulnerabilities in custom application code",
+        "B": "Third-party components, libraries, build tools, or vendor software that are trusted and integrated into the final product",
+        "C": "Weak credentials used by developers to access source code repositories",
+        "D": "Unencrypted deployment pipelines"
+      },
+      "answer": "B",
+      "explanation": "Supply chain attacks compromise software or components before they reach the end user — malicious code in open-source libraries (XZ Utils backdoor 2024), compromised build tools, or tampered software updates (SolarWinds). Defenses: SBOMs, SCA scanning, code signing, vendor security assessments, reproducible builds."
+    },
+    {
+      "id": "d8_023",
+      "question": "What does 'input validation whitelist approach' mean?",
+      "choices": {
+        "A": "Only allowing inputs that match predefined acceptable patterns or values",
+        "B": "Blocking all inputs that match known malicious patterns",
+        "C": "Logging all unexpected inputs for security review",
+        "D": "Encrypting all user input before processing"
+      },
+      "answer": "A",
+      "explanation": "Whitelist validation defines acceptable inputs and rejects anything outside the allowed set. It is preferable to blacklist validation (blocking known bad inputs) because blacklists are incomplete — attackers constantly find new bypass techniques. Whitelist: 'only allow letters and numbers in this field.' Blacklist: 'block these known SQL injection patterns.'"
+    },
+    {
+      "id": "d8_024",
+      "question": "The OWASP Top 10 2021 category 'Software and Data Integrity Failures' (#8) primarily covers which risk?",
+      "choices": {
+        "A": "SQL injection through unsanitized database queries",
+        "B": "Failure to protect code or data integrity — insecure deserialization, CI/CD pipeline tampering, unsigned software updates",
+        "C": "Broken authentication allowing password guessing",
+        "D": "Server-side request forgery targeting internal services"
+      },
+      "answer": "B",
+      "explanation": "Software and Data Integrity Failures covers scenarios where code and infrastructure do not protect against integrity violations: insecure deserialization (untrusted object data executed as code), unsigned software updates that can be tampered with, and CI/CD pipeline compromises (supply chain attacks like SolarWinds). This category replaced the old 'Insecure Deserialization.'"
+    },
+    {
+      "id": "d8_025",
+      "question": "Which testing method finds the MOST security vulnerabilities at the LOWEST cost during software development?",
+      "choices": {
+        "A": "Penetration testing by an external security firm after deployment",
+        "B": "Automated SAST tools integrated into the IDE and CI/CD pipeline during development",
+        "C": "Manual code review by a dedicated security architect",
+        "D": "Quarterly vulnerability scans of production systems"
+      },
+      "answer": "B",
+      "explanation": "Automated SAST integrated into developer workflows (IDE plugins and CI/CD pipeline gates) finds the most vulnerabilities at the lowest cost — they run on every commit, provide immediate feedback to developers, and findings are cheap to fix while code is fresh. Manual review and external pen tests find more complex issues but cost significantly more."
+    },
+    {
+      "id": "d8_026",
+      "question": "What is the TOCTOU (Time of Check to Time of Use) vulnerability?",
+      "choices": {
+        "A": "An authentication bypass caused by checking credentials after session establishment",
+        "B": "A race condition where an attacker modifies a resource between when it is validated and when it is used",
+        "C": "A timing attack that extracts cryptographic keys by measuring processing time",
+        "D": "An injection attack that exploits delayed database query execution"
+      },
+      "answer": "B",
+      "explanation": "TOCTOU is a race condition: application checks a resource (e.g., validates a file is safe), then uses it — but in the gap between check and use, an attacker swaps it for a malicious version. The application uses the malicious resource believing it was validated. Prevention: atomic operations, re-validation immediately before use, file locking."
+    },
+    {
+      "id": "d8_027",
+      "question": "SCA (Software Composition Analysis) tools are MOST valuable for addressing which specific threat?",
+      "choices": {
+        "A": "Injection vulnerabilities in custom application code",
+        "B": "Known CVEs in open-source libraries and third-party dependencies used by the application",
+        "C": "Memory corruption bugs introduced by developers",
+        "D": "Misconfigured cloud infrastructure hosting the application"
+      },
+      "answer": "B",
+      "explanation": "SCA tools scan the application's dependency manifest (package.json, requirements.txt, pom.xml) and match libraries against vulnerability databases (NVD, CVE). When Log4Shell or a similar critical vulnerability is disclosed, SCA tools identify which applications are affected in minutes. SCA is a key DevSecOps tool for supply chain security."
+    },
+    {
+      "id": "d8_028",
+      "question": "A developer uses `eval()` to execute user-supplied input in a web application. This MOST likely creates which vulnerability?",
+      "choices": {
+        "A": "Cross-Site Scripting (XSS)",
+        "B": "Command injection",
+        "C": "Buffer overflow",
+        "D": "CSRF"
+      },
+      "answer": "B",
+      "explanation": "Using `eval()` or similar dynamic code execution functions (exec, system, os.popen) with unsanitized user input creates command injection vulnerabilities — user input is interpreted as executable code or OS commands. An attacker can execute arbitrary commands on the server. Prevention: never use eval() on user input; use parameterized APIs."
+    },
+    {
+      "id": "d8_029",
+      "question": "The principle 'security by default' in secure software design means:",
+      "choices": {
+        "A": "Security features must be configured by users after installation",
+        "B": "Applications are deployed in the most secure configuration out of the box, without requiring additional security hardening",
+        "C": "All security decisions are handled by default OS security controls",
+        "D": "Applications default to allowing access when security checks cannot be performed"
+      },
+      "answer": "B",
+      "explanation": "Secure by default means the application ships in a secure configuration — unnecessary features disabled, strong authentication required, debug modes off, minimal permissions. Users don't have to 'enable security'; they have to explicitly relax security if needed. This addresses Security Misconfiguration (OWASP #5) at the product level."
+    },
+    {
+      "id": "d8_030",
+      "question": "Server-Side Request Forgery (SSRF) attacks are dangerous because they allow an attacker to:",
+      "choices": {
+        "A": "Inject malicious scripts into server-side rendered pages",
+        "B": "Cause the web server to make HTTP requests to internal services, bypassing network security controls",
+        "C": "Forge digital signatures on server-generated documents",
+        "D": "Redirect all server traffic through an attacker-controlled proxy"
+      },
+      "answer": "B",
+      "explanation": "SSRF (#10 in OWASP 2021) tricks the server into making requests to internal services (cloud metadata endpoints like 169.254.169.254, internal APIs, databases) that are not directly accessible to the attacker. This can expose cloud credentials, internal service data, and allow pivoting to internal networks. Prevention: allowlist external URLs; disable unnecessary URL fetching features."
+    }
+  ]
+}
